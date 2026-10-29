@@ -20,4 +20,4 @@ Because the panels are not system notifications, they do not appear in System Se
 
 ## What PullPing contacts
 
-Only `api.github.com`, and `github.com` for Sign in with GitHub when that option exists. Plus your ntfy server, once you set up phone notifications. No analytics, no telemetry, no crash reporting.
+Only `api.github.com`, `github.com` (Sign in with GitHub) and `avatars.githubusercontent.com` (account pictures). Plus your ntfy server, once you set up phone notifications. No analytics, no telemetry, no crash reporting.

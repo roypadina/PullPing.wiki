@@ -33,7 +33,7 @@ Organizations may require an admin to approve fine-grained tokens; until approve
 
 ## Sign in with GitHub
 
-A **Sign in with GitHub** option (OAuth device flow) appears next to the token option once an OAuth client id is configured in the source (`GitHubOAuth.clientID`). It is empty in the public repository, so the option is hidden in the release build. With it you copy a short code, approve it on github.com, and PullPing gets a token without you creating one. Organizations that restrict OAuth apps block this token until an owner approves PullPing. Use a personal access token if a repository stays invisible.
+Since 0.1.1, **Add Account** offers **Sign in with GitHub** (OAuth device flow) next to the token option. Click **Copy Code and Open GitHub**, paste the code on github.com, approve, and PullPing gets a token (scopes `repo` and `read:org`) without you creating one. Organizations that restrict OAuth apps block this token until an owner approves PullPing. Use a personal access token if a repository stays invisible.
 
 ## Account status
 
