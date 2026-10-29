@@ -1,0 +1,61 @@
+# FAQ
+
+## Which pull requests does PullPing track?
+
+Open pull requests that you opened, that are assigned to you, that request your review (directly or through a team), or that you commented on, reviewed or were mentioned in. Merged and closed ones stay for 1, 3 (default), 7 or 14 days so a late comment still reaches you.
+
+## Does it change anything on GitHub?
+
+No. PullPing only reads: it runs read-only queries against the GitHub API. It never comments, reviews, merges or closes anything.
+
+## Can I use several GitHub accounts?
+
+Yes, as many as you like, each with its own token. Switch between All and each account in the panel, or choose one inbox per account in **Settings → General → Inbox → Per account**. See [Accounts and tokens](Accounts-and-tokens).
+
+## Classic or fine-grained token?
+
+Classic is simpler and gives complete CI status: scopes `repo` and `read:org`. Fine-grained tokens work too, with one token per organization and the permissions listed in [Accounts and tokens](Accounts-and-tokens#fine-grained-token); CI status may be incomplete with them.
+
+## Why does a notification arrive a few minutes late?
+
+PullPing polls GitHub instead of receiving pushes, every 3 minutes by default (1 to 15 in Settings → General). **Refresh now** (⌘R) checks immediately. It also checks after wake and when the network comes back.
+
+## Why not use GitHub's own notifications?
+
+GitHub's notification inbox lives on the website, one account at a time. PullPing keeps every account's pull requests in one menu-bar panel, shows CI and review state at a glance, and nudges you again until a requested review is done.
+
+## Does it respect Focus and Do Not Disturb?
+
+No. The panels are PullPing's own windows, and macOS offers no API to detect Focus, so they appear during a Focus too. Use **Pause Notifications** (right-click the menu-bar icon) for an hour, three hours or until tomorrow 9:00, or turn notifications off in Settings → Notifications.
+
+## Can it count something other than "needs me"?
+
+Yes: **Settings → General → Menu bar count**: pull requests that need you (default), all unread, or no number.
+
+## What does Hide do, compared with Mute?
+
+Mute keeps the pull request listed but silences its panels and reminders and leaves it out of the count. Hide removes it from every list and count but it still notifies you. Stop Tracking removes it and ignores it from then on. See [Notifications](Notifications#snooze-mute-hide-stop-tracking).
+
+## Does it work with GitHub Enterprise Server?
+
+Not yet. PullPing talks to github.com only.
+
+## Is there a rate limit?
+
+GitHub gives each token 5,000 API points per hour; PullPing uses a small fraction. If a token runs low, PullPing pauses refreshing until the limit resets and shows "Rate limited" on the account.
+
+## What does PullPing send over the network, and where do tokens live?
+
+Only `api.github.com`, plus your ntfy server if you set up phone notifications. Tokens live in your login keychain and are sent only to GitHub. No analytics, no telemetry, no crash reporting. Your pull request data stays in `~/Library/Application Support/PullPing`. See [Permissions](Permissions).
+
+## Can I automate it?
+
+There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pullping://open?pr=<id>`, `pullping://refresh` and `pullping://settings`. See [Usage](Usage#pullping-links).
+
+## Why isn't it notarized?
+
+Notarization needs a paid Apple Developer account. PullPing is open source and signed with a self-made certificate; see [Installation → First launch](Installation#first-launch-not-notarized).
+
+## Why is it free?
+
+I build small Mac tools to fix annoyances in my own day, then share them free and open source. If PullPing saves you from a forgotten review, a coffee on [Ko-fi](https://ko-fi.com/roypadina) keeps the next one coming. ☕

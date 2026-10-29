@@ -1,0 +1,80 @@
+# Usage
+
+PullPing lives in the menu bar and has no Dock icon. Open it from `/Applications` again to bring up its window.
+
+## Which pull requests are tracked
+
+Open pull requests that you opened, that are assigned to you, that request your review (directly or through a team), or that you commented on, reviewed or were mentioned in. Merged and closed ones stay listed for 1, 3 (default), 7 or 14 days (**Settings → General → Keep merged and closed pull requests for**), so a late comment still reaches you.
+
+The first sync of an account is silent: PullPing learns what already exists, and only tells you about what happens afterwards (plus review requests, assignments and mentions it finds).
+
+## The menu-bar panel
+
+![Status panel](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/status-panel.png)
+
+Click the menu-bar icon. Pull requests are grouped as **Mine**, **To Review** and **Involved**. Each row shows the repository and number, the account it belongs to, the title, chips for review state, CI status and draft/merged/closed, the latest activity and an unread dot.
+
+- **Accounts:** with several accounts, switch between **All** and each account at the top. The choice is remembered.
+- **Filter:** the menu at the top right picks Inbox, All, Mine, To Review, Involved, Recently Closed, Muted or Hidden. Remembered too.
+- **Header:** spells out what needs you, for example "1 to review · 1 changes requested".
+- **Keyboard:** arrow keys move, **↩** opens the selected pull request in your browser, **⌘↩** opens it in the main window, **Esc** closes the panel.
+- **Right-click a row:** Open in Browser, Mark as Read, Mute, Hide, Snooze and Stop Tracking.
+
+### The number on the icon
+
+By default the number counts only pull requests that need you: review requests, unread mentions, and your own pull requests with changes requested, failed CI, new comments, or ready to merge. In **Settings → General → Menu bar count** you can count everything unread instead, or show no number.
+
+### Right-click the menu-bar icon
+
+Open PullPing, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, Support on Ko-fi and Quit. Control-click works too.
+
+## The main window
+
+![Main window](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/main-window.png)
+
+Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing again.
+
+- **Sidebar:** Mail-style. The same filters for **All Accounts** and for each account, with counts. Prefer one inbox per account? **Settings → General → Inbox → Per account.** Unified lists all accounts together, then each account.
+- **List:** search at the top, rows grouped like the panel.
+- **Detail:** the selected pull request with its reviewers, checks and recent activity, and the buttons Open in Browser, Mark as Read, Mute, Hide and Stop Tracking.
+
+## What the row actions do
+
+| Action | Effect |
+|---|---|
+| Mark as read | Clears the unread dot; **⇧⌘U**. Mark all as read: **⌥⇧⌘U**. |
+| Snooze | Silences its panels and reminders for 15 minutes, 1 hour, 3 hours or until tomorrow 9:00. |
+| Mute | Keeps it listed, silences panels and reminders, leaves it out of the menu-bar count. Find it under the **Muted** filter. |
+| Hide | Removes it from every list and count, but it still notifies you. Find it under **Hidden**. Undo available. |
+| Stop tracking | Removes it and ignores it from then on. **Edit → Undo** brings it back; **Settings → General → Reset Ignored Pull Requests** clears the whole ignore list. |
+
+## Shortcuts
+
+| Command | Shortcut |
+|---|---|
+| Refresh now | ⌘R |
+| Open the main window | ⌘1 |
+| Open in browser | ⇧⌘O |
+| Mark as read / Mark all as read | ⇧⌘U / ⌥⇧⌘U |
+| Stop tracking | ⌘⌫ |
+| Settings | ⌘, |
+
+Refresh now checks immediately, at most once every 10 seconds. PullPing also checks after your Mac wakes and when the network comes back.
+
+## `pullping://` links
+
+For Shortcuts, Raycast or scripts:
+
+- `pullping://open`: open the main window
+- `pullping://open?pr=<id>`: open that pull request in the main window
+- `pullping://refresh`: refresh now
+- `pullping://settings`: open Settings
+
+## Settings
+
+| Tab | What is in it |
+|---|---|
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count, inbox layout (unified or per account), how long to keep merged and closed pull requests, reset ignored pull requests |
+| Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
+| Notifications | Style per kind of event, auto-hide time, sound, review reminders: [Notifications](Notifications) |
+| Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |

@@ -1,0 +1,54 @@
+# Installation
+
+**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary).
+
+## Homebrew (recommended)
+
+```bash
+brew install --cask roypadina/tap/pullping
+```
+
+## Release zip
+
+Download `PullPing.zip` from the [latest release](https://github.com/roypadina/PullPing/releases/latest), unzip it and move `PullPing.app` to `/Applications`.
+
+## First launch (not notarized)
+
+PullPing is signed with a self-made certificate, not notarized, so macOS may block the first launch. Either:
+
+- open **System Settings → Privacy & Security**, scroll down and click **Open Anyway** next to PullPing, or
+- clear the quarantine flag once:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/PullPing.app
+```
+
+A **Welcome** window then offers to open PullPing at login (you can change it later in **Settings → General → Open at Login**). PullPing never adds itself silently. Then add your first account: see [Accounts and tokens](Accounts-and-tokens).
+
+PullPing is a menu-bar app and has no Dock icon. Opening it again from `/Applications` shows its window.
+
+## Launch at login
+
+**Settings → General → Open at Login.** PullPing has to be in `/Applications`: elsewhere the setting says "Move PullPing to Applications to open it at login." If macOS asks for approval, click **Allow in Login Items…**. The item shows up in **System Settings → General → Login Items & Extensions**.
+
+## Upgrade
+
+```bash
+brew upgrade --cask pullping
+```
+
+Your accounts, tokens and choices are kept.
+
+## Uninstall
+
+1. Remove your accounts in **Settings → Accounts → Remove…** (this deletes each token from the keychain), then quit PullPing.
+2. Homebrew: `brew uninstall --cask pullping`. Otherwise delete `/Applications/PullPing.app`.
+3. Delete its data: `~/Library/Application Support/PullPing` and `~/Library/Preferences/com.padina.pullping.plist`.
+4. If you skipped step 1, list and delete the leftover keychain items:
+
+   ```bash
+   security dump-keychain login.keychain-db | grep -o 'com.padina.pullping.token[.A-Fa-f0-9-]*' | sort -u
+   security delete-generic-password -s com.padina.pullping.token.<id>
+   ```
+
+5. If you enabled launch at login, it is removed with the app; check **System Settings → General → Login Items & Extensions**.
