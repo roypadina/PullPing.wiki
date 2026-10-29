@@ -24,9 +24,9 @@ Click the menu-bar icon. Pull requests are grouped as **Mine**, **To Review** an
 
 By default the number counts only pull requests that need you: review requests, unread mentions, and your own pull requests with changes requested, failed CI, new comments, or ready to merge. In **Settings → General → Menu bar count** you can count everything unread instead, or show no number.
 
-### Right-click the menu-bar icon
+### Right-click the menu-bar icon (or ⋯ in the panel)
 
-Open PullPing, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, Support on Ko-fi and Quit. Control-click works too.
+Both open the same menu: Open PullPing, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, Support on Ko-fi and Quit. Control-click works too.
 
 ## The main window
 

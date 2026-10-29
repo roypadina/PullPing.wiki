@@ -30,7 +30,7 @@ No. The panels are PullPing's own windows, and macOS offers no API to detect Foc
 
 ## Can it count something other than "needs me"?
 
-Yes: **Settings → General → Menu bar count**: pull requests that need you (default), all unread, or no number.
+Yes: **Settings → General → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, from your team, changes requested, CI failed, unread mentions, new comments or reviews, ready to merge.
 
 ## What does Hide do, compared with Mute?
 
