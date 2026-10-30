@@ -1,12 +1,12 @@
 # Notifications
 
-When something happens on a pull request you are tracking, PullPing shows a small panel at the top right of the screen your mouse is on. It never takes keyboard focus, so typing in another app is never interrupted. Your own actions never notify you.
+When something happens on a pull request or issue you are tracking, PullPing shows a small panel at the top right of the screen your mouse is on. It never takes keyboard focus, so typing in another app is never interrupted. Your own actions never notify you.
 
 ![An Alert panel](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/notification-alert.png)
 
 ## Styles: Off, Banner, Alert
 
-Set per kind of event in **Settings → Notifications**, separately for **My Pull Requests** and **Others** (pull requests you review, are assigned to, are mentioned in or comment on).
+Set per kind of event in **Settings → Notifications**, separately for **Mine** (pull requests and issues you opened) and **Others** (ones you review, are assigned to, are mentioned in or comment on).
 
 ![Settings: Notifications](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-notifications.png)
 
@@ -16,9 +16,11 @@ Set per kind of event in **Settings → Notifications**, separately for **My Pul
 | Banner | Hides itself after 5, 8 (default), 12 or 20 seconds. Hovering pauses the timer. |
 | Alert | Stays until you act on it. |
 
-The kinds: comment added, mentioned, review approved, changes requested, review comments, review requested, assigned to me, new commits, CI passed, CI failed, ready for review, converted to draft, merged, closed, reopened, review dismissed and title changed.
+The kinds: comment added, mentioned, review approved, changes requested, review comments, review requested, assigned to me, new commits, CI passed, CI failed, ready for review, converted to draft, merged, closed, reopened, review dismissed, title changed and labels changed.
 
-**Defaults.** On your own pull requests every event shows a banner, and changes requested, CI failed and merged show an alert. On other pull requests, review requests, assignments and mentions show an alert; comments, reviews, merged and closed show a banner; the rest stay off.
+Issues use the same kinds: comment added, mentioned, assigned to me, closed (the panel adds "as completed" or "as not planned"), reopened, title changed and labels changed. **Labels changed** covers a label added or removed, on pull requests and issues alike ("added bug", "removed needs-triage").
+
+**Defaults.** On your own pull requests and issues every event shows a banner, and changes requested, CI failed and merged show an alert. On the others, review requests, assignments and mentions show an alert; comments, reviews, merged and closed show a banner; the rest (labels changed included) stay off.
 
 Other settings on that tab: **Show Notifications** (the master switch: off means no panels and no reminders, the menu-bar count still updates), **Auto-hide banners after**, and **Play Sound** (a sound once when panels appear).
 
@@ -34,7 +36,7 @@ Every action on a panel also exists in the menu-bar panel and the menus, for key
 |---|---|
 | Open | Opens the pull request in your browser and marks it read |
 | Snooze… | Silences the pull request for 15 minutes, 1 hour, 3 hours or until tomorrow 9:00 |
-| Mute PR | Keeps it listed, silences its panels and reminders |
+| Mute PR (Mute Issue on an issue) | Keeps it listed, silences its panels and reminders |
 | Close (✕) | Dismisses this panel only |
 
 ## Review reminders
@@ -68,16 +70,16 @@ PullPing can also send pushes to your phone through [ntfy](https://ntfy.sh), an 
 2. Pick a topic name nobody else will guess, and subscribe to it in the ntfy app. Treat the topic like a password: on a public server, anyone who knows it can read it.
 3. In PullPing open **Settings → Phone**. Enter the **Server** (default `https://ntfy.sh`; use your own server's address if you run one) and the **Topic**.
 4. Click **Send Test Notification**. Your phone should buzz with "Phone notifications work."
-5. Tick the kinds of event to send, for **My Pull Requests** and for **Others**. Nothing is sent until you tick one.
+5. Tick the kinds of event to send, for **Mine** and for **Others**. Nothing is sent until you tick one.
 
 Details:
 
 - **Same rules as panels:** never your own actions, never muted, snoozed or paused pull requests. Review reminders follow "Review requested". If **Show Notifications** is off, nothing is sent.
 - **Independent of the desktop style:** a kind can go to the phone only. Kinds that are set to Alert on the desktop go out at ntfy's high priority, the rest at default priority.
-- **Tap to open:** tapping the notification opens the pull request on GitHub.
+- **Tap to open:** tapping the notification opens the pull request or issue on GitHub.
 - **Access token (optional):** for a protected ntfy server. Kept in your login keychain, never in a file.
 - **Fallback topic URL (optional):** a full topic URL (`https://host/topic`) PullPing tries when your server times out or answers with an error. Also in the keychain. Fallback sends carry no access token.
-- **What is sent:** a title like "Review requested: owner/repo #12", the pull request's title, the actor and a short summary of the latest activity, and a small trace footer (sender, flow, event id, log hint). The sender line includes your Mac's short host name. Only your ntfy server (and the optional fallback) receives it.
+- **What is sent:** a title like "Review requested: owner/repo #12", the pull request's or issue's title, the actor and a short summary of the latest activity, and a small trace footer (sender, flow, event id, log hint). The sender line includes your Mac's short host name. Only your ntfy server (and the optional fallback) receives it.
 
 ## Limits
 

@@ -39,6 +39,8 @@ brew upgrade --cask pullping
 
 Your accounts, tokens and choices are kept.
 
+Upgrade only: once 0.4.0 or later has run, an older version cannot read its data. Going back from 0.4.0 to 0.3.0 moves the state aside (`state.broken.json`) and resets settings; see the [FAQ](FAQ#can-i-go-back-to-an-older-version).
+
 ## Uninstall
 
 1. Remove your accounts in **Settings → Accounts → Remove…** (this deletes each token from the keychain), then quit PullPing.

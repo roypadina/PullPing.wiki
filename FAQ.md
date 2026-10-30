@@ -4,6 +4,10 @@
 
 Open pull requests that you opened, that are assigned to you, that request your review (directly or through a team), or that you commented on, reviewed or were mentioned in. Merged and closed ones stay for 1, 3 (default), 7 or 14 days so a late comment still reaches you.
 
+## Does it track issues?
+
+Yes, since 0.4.0: open issues you opened, are assigned to, commented on or were mentioned in, with an **Issue** chip on the row and **Completed** or **Not planned** once closed. Comments, mentions, assignments, label changes, renames, reopening and closing notify like pull request events. **Settings → General → Track Issues** turns them off. See [Usage](Usage#issues).
+
 ## Does it change anything on GitHub?
 
 No. PullPing only reads: it runs read-only queries against the GitHub API. It never comments, reviews, merges or closes anything.
@@ -30,7 +34,7 @@ No. The panels are PullPing's own windows, and macOS offers no API to detect Foc
 
 ## Can it count something other than "needs me"?
 
-Yes: **Settings → General → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, from your team, changes requested, CI failed, unread mentions, new comments or reviews, ready to merge.
+Yes: **Settings → General → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, from your team, assigned to you (while the assignment is unread), changes requested, CI failed, unread mentions, new comments or reviews on your pull requests and issues, ready to merge.
 
 ## What does Hide do, compared with Mute?
 
@@ -47,6 +51,10 @@ GitHub gives each token 5,000 API points per hour; PullPing uses a small fractio
 ## What does PullPing send over the network, and where do tokens live?
 
 Only `api.github.com`, plus your ntfy server if you set up phone notifications. Tokens live in your login keychain and are sent only to GitHub. No analytics, no telemetry, no crash reporting. Your pull request data stays in `~/Library/Application Support/PullPing`. See [Permissions](Permissions).
+
+## Can I go back to an older version?
+
+Not from 0.4.0 to 0.3.0. Version 0.3.0 cannot read the state and settings 0.4.0 writes: it moves the state aside to `state.broken.json` in `~/Library/Application Support/PullPing` and starts over with a silent first sync, and your settings go back to the defaults. Accounts and tokens are kept. Upgrades are fine.
 
 ## Can I automate it?
 

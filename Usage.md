@@ -8,11 +8,17 @@ Open pull requests that you opened, that are assigned to you, that request your 
 
 The first sync of an account is silent: PullPing learns what already exists, and only tells you about what happens afterwards (plus review requests, assignments and mentions it finds).
 
+### Issues
+
+Since 0.4.0, open issues are tracked too: ones you opened, are assigned to, commented on or were mentioned in. They sit in the same lists and groups as pull requests, with an **Issue** chip on the row; a closed issue shows **Completed** or **Not planned** and stays for the same retention time. Comments, mentions, assignments, label changes, renames, reopening and closing notify like pull request events (see [Notifications](Notifications)). Issues have no reviewers, checks or review reminders.
+
+**Settings → General → Track Issues** (on by default) turns them off and removes them from the lists. Issues you were already part of when you update, or when you turn the switch back on, arrive quietly, marked read.
+
 ## The menu-bar panel
 
 ![Status panel](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/status-panel.png)
 
-Click the menu-bar icon. Pull requests are grouped as **Mine**, **To Review** and **Involved**. Each row shows the repository and number, the account it belongs to, the title, chips for review state, CI status and draft/merged/closed, the latest activity and an unread dot.
+Click the menu-bar icon. Pull requests are grouped as **Mine**, **To Review** and **Involved**. Each row shows the repository and number, the account it belongs to, the title, chips for review state, CI status and draft/merged/closed (on issues: **Issue**, then **Completed** or **Not planned** once closed), the latest activity and an unread dot.
 
 - **Accounts:** with several accounts, switch between **All** and each account at the top. The choice is remembered.
 - **Filter:** the menu at the top right picks Inbox, All, Mine, To Review, Involved, Recently Closed, Muted or Hidden. Remembered too.
@@ -22,11 +28,11 @@ Click the menu-bar icon. Pull requests are grouped as **Mine**, **To Review** an
 
 ### Order and the Done group
 
-Every list puts the pull requests that need you first, then ones with unread activity, then the most recently active. Merged and closed pull requests, and open ones that no longer need anything from you (not yours, no review requested from you or your team, not assigned to you, nothing unread), move to **Done**: collapsed at the bottom of the panel, a separate section at the bottom of the main window list. New activity brings a pull request back up; your own open pull requests never go to Done.
+Every list puts the pull requests that need you first, then ones with unread activity, then the most recently active. Merged and closed pull requests, and open ones that no longer need anything from you (not yours, no review requested from you or your team, not assigned to you, nothing unread), move to **Done**: collapsed at the bottom of the panel, a separate section at the bottom of the main window list. New activity brings a pull request back up; your own open pull requests and issues never go to Done, and neither do open ones assigned to you.
 
 ### The number on the icon
 
-By default the number counts only pull requests that need you: review requests, unread mentions, and your own pull requests with changes requested, failed CI, new comments, or ready to merge. In **Settings → General → Menu bar count** you can count everything unread instead, or show no number.
+By default the number counts only pull requests and issues that need you: review requests, unread assignments and mentions, your own pull requests with changes requested, failed CI, new comments, or ready to merge, and new comments on issues you opened or are assigned to. **Settings → General → Count in the Menu Bar** has a switch per reason (**Assigned to me** among them). In **Settings → General → Menu bar count** you can count everything unread instead, or show no number.
 
 ### Right-click the menu-bar icon (or ⋯ in the panel)
 
@@ -40,7 +46,7 @@ Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing agai
 
 - **Sidebar:** Mail-style. The same filters for **All Accounts** and for each account, with counts. Prefer one inbox per account? **Settings → General → Inbox → Per account.** Unified lists all accounts together, then each account.
 - **List:** search at the top, rows grouped like the panel.
-- **Detail:** the selected pull request with its reviewers, checks and recent activity, and the buttons Open in Browser, Mark as Read, Mute, Hide and Stop Tracking.
+- **Detail:** the selected pull request with its reviewers, checks and recent activity (an issue shows its activity only), and the buttons Open in Browser, Mark as Read, Mute, Hide and Stop Tracking.
 
 ## What the row actions do
 
@@ -70,7 +76,7 @@ Refresh now checks immediately, at most once every 10 seconds. PullPing also che
 For Shortcuts, Raycast or scripts:
 
 - `pullping://open`: open the main window
-- `pullping://open?pr=<id>`: open that pull request in the main window
+- `pullping://open?pr=<id>`: open that pull request (or issue) in the main window
 - `pullping://refresh`: refresh now
 - `pullping://settings`: open Settings
 
@@ -78,7 +84,7 @@ For Shortcuts, Raycast or scripts:
 
 | Tab | What is in it |
 |---|---|
-| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count, inbox layout (unified or per account), how long to keep merged and closed pull requests, reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count and the reasons it counts, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Notifications | Style per kind of event, auto-hide time, sound, review reminders: [Notifications](Notifications) |
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |
