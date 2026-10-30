@@ -20,6 +20,10 @@ Click the menu-bar icon. Pull requests are grouped as **Mine**, **To Review** an
 - **Keyboard:** arrow keys move, **↩** opens the selected pull request in your browser, **⌘↩** opens it in the main window, **Esc** closes the panel.
 - **Right-click a row:** Open in Browser, Mark as Read, Mute, Hide, Snooze and Stop Tracking.
 
+### Order and the Done group
+
+Every list puts the pull requests that need you first, then ones with unread activity, then the most recently active. Merged and closed pull requests, and open ones that no longer need anything from you (not yours, no review requested from you or your team, not assigned to you, nothing unread), move to **Done**: collapsed at the bottom of the panel, a separate section at the bottom of the main window list. New activity brings a pull request back up; your own open pull requests never go to Done.
+
 ### The number on the icon
 
 By default the number counts only pull requests that need you: review requests, unread mentions, and your own pull requests with changes requested, failed CI, new comments, or ready to merge. In **Settings → General → Menu bar count** you can count everything unread instead, or show no number.
