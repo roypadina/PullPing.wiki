@@ -23,7 +23,7 @@ PullPing is signed with a self-made certificate, not notarized, so macOS may blo
 xattr -dr com.apple.quarantine /Applications/PullPing.app
 ```
 
-A **Welcome** window then offers to open PullPing at login (you can change it later in **Settings → General → Open at Login**). PullPing never adds itself silently. Then add your first account: see [Accounts and tokens](Accounts-and-tokens).
+A **Welcome** window then explains where PullPing lives and offers to open it at login (you can change it later in **Settings → General → Open at Login**). PullPing never adds itself silently. **Settings → General → About → Welcome Guide…** opens the window again. Then add your first account: see [Accounts and tokens](Accounts-and-tokens).
 
 PullPing is a menu-bar app and has no Dock icon. Opening it again from `/Applications` shows its window.
 
