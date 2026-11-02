@@ -36,7 +36,7 @@ By default the number counts only pull requests and issues that need you: review
 
 ### Right-click the menu-bar icon (or ⋯ in the panel)
 
-Both open the same menu: Open PullPing, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, Support on Ko-fi and Quit. Control-click works too.
+Both open the same menu: Open PullPing, Activity, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, Support on Ko-fi and Quit. Control-click works too.
 
 ## The main window
 
@@ -47,6 +47,20 @@ Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing agai
 - **Sidebar:** Mail-style. The same filters for **All Accounts** and for each account, with counts. Prefer one inbox per account? **Settings → General → Inbox → Per account.** Unified lists all accounts together, then each account.
 - **List:** search at the top, rows grouped like the panel.
 - **Detail:** the selected pull request with its reviewers, checks and recent activity (an issue shows its activity only), and the buttons Open in Browser, Mark as Read, Mute, Hide and Stop Tracking.
+
+## Activity
+
+![Activity](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/activity.png)
+
+**Activity**, the last row under All Accounts and under each account in the sidebar (also in the menu-bar icon's menu and the Window menu), lists everything that happened, whether or not it showed a panel:
+
+- every event on a tracked pull request or issue, with what PullPing did with it: **Banner**, **Alert**, **Phone**, or **Not shown** and why (your own, notifications off, paused, muted, snoozed, or off in Settings),
+- review reminders,
+- every automation run and Handle with Agent launch (**Ran …** or **Failed: …**, with the error).
+
+Newest first, by day, with search (repository, number, title, who, automation). Select a row to see its pull request in the detail; double-click or Return opens it in the browser, also once PullPing no longer tracks it. A newly tracked pull request's earlier history is not listed (it would flood the list); the first sync of an account adds nothing either.
+
+Entries are kept for 30 days (**Settings → General → Keep activity for**: 7, 30 or 90 days) and at most 5000, in `~/Library/Application Support/PullPing/activity.jsonl`, one JSON object per line. `pullping activity` prints them, also while PullPing is not running: `--since 2d` (or `30m`, `1h`, a date), `--pr <url | owner/repo#n>`, `--limit <n>` (20 by default), `--json`.
 
 ## What the row actions do
 
@@ -84,7 +98,7 @@ For Shortcuts, Raycast or scripts:
 
 | Tab | What is in it |
 |---|---|
-| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count and the reasons it counts, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count and the reasons it counts, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Notifications | Style per kind of event, auto-hide time, sound, review reminders: [Notifications](Notifications) |
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |

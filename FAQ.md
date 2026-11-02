@@ -56,6 +56,10 @@ Only `api.github.com`, plus your ntfy server if you set up phone notifications. 
 
 Not from 0.4.0 to 0.3.0. Version 0.3.0 cannot read the state and settings 0.4.0 writes: it moves the state aside to `state.broken.json` in `~/Library/Application Support/PullPing` and starts over with a silent first sync, and your settings go back to the defaults. Accounts and tokens are kept. Upgrades are fine.
 
+## Where can I see past notifications?
+
+In the main window's sidebar, under **Activity** (or **Activity** in the menu-bar icon's menu). It lists every event PullPing saw in the last 30 days, also the ones that showed no panel, with the reason (your own, muted, snoozed, paused, notifications off, or off in Settings), whether it went to your phone, and every automation run. `pullping activity` prints the same from the command line. See [Usage](Usage#activity).
+
 ## Can I automate it?
 
 There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pullping://open?pr=<id>`, `pullping://refresh` and `pullping://settings`. See [Usage](Usage#pullping-links). Since 0.5.0 there is also the `pullping` command for automations (below).
