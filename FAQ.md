@@ -58,7 +58,11 @@ Not from 0.4.0 to 0.3.0. Version 0.3.0 cannot read the state and settings 0.4.0 
 
 ## Can I automate it?
 
-There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pullping://open?pr=<id>`, `pullping://refresh` and `pullping://settings`. See [Usage](Usage#pullping-links).
+There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pullping://open?pr=<id>`, `pullping://refresh` and `pullping://settings`. See [Usage](Usage#pullping-links). Since 0.5.0 there is also the `pullping` command for automations (below).
+
+## Can PullPing start Claude Code or Codex?
+
+Yes, since 0.5.0, and only when you set it up: a rule in **Settings → Automations**, a hook an agent adds with `pullping hook add`, or the **Handle with Agent** button on notifications. It opens the agent in Terminal, iTerm2, Ghostty, Ghostex or your own command line, asks first by default and never adds a permission flag. See [Agent automations](Agent-Automations).
 
 ## Why isn't it notarized?
 

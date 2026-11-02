@@ -27,6 +27,8 @@ A **Welcome** window then explains where PullPing lives and offers to open it at
 
 PullPing is a menu-bar app and has no Dock icon. Opening it again from `/Applications` shows its window.
 
+The Homebrew cask also puts the `pullping` command on your PATH (since 0.5.0), for [agent automations](Agent-Automations#the-pullping-command). From the release zip, link it yourself: `ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping`.
+
 ## Launch at login
 
 **Settings → General → Open at Login.** PullPing has to be in `/Applications`: elsewhere the setting says "Move PullPing to Applications to open it at login." If macOS asks for approval, click **Allow in Login Items…**. The item shows up in **System Settings → General → Login Items & Extensions**.
@@ -45,11 +47,11 @@ Upgrade only: once 0.4.0 or later has run, an older version cannot read its data
 
 1. Remove your accounts in **Settings → Accounts → Remove…** (this deletes each token from the keychain), then quit PullPing.
 2. Homebrew: `brew uninstall --cask pullping`. Otherwise delete `/Applications/PullPing.app`.
-3. Delete its data: `~/Library/Application Support/PullPing` and `~/Library/Preferences/com.padina.pullping.plist`.
+3. Delete its data: `~/Library/Application Support/PullPing` and `~/Library/Preferences/com.padina.pullping.plist`, and `/usr/local/bin/pullping` if you linked it.
 4. If you skipped step 1, list and delete the leftover keychain items:
 
    ```bash
-   security dump-keychain login.keychain-db | grep -o 'com.padina.pullping.token[.A-Fa-f0-9-]*' | sort -u
+   security dump-keychain login.keychain-db | grep -o 'com.padina.pullping.token[.A-Za-z0-9-]*' | sort -u
    security delete-generic-password -s com.padina.pullping.token.<id>
    ```
 

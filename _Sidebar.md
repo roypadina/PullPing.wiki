@@ -5,6 +5,7 @@
 - [Usage](Usage)
 - [Accounts and tokens](Accounts-and-tokens)
 - [Notifications](Notifications)
+- [Agent automations](Agent-Automations)
 - [Permissions](Permissions)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)

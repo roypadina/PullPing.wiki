@@ -35,6 +35,8 @@ Organizations may require an admin to approve fine-grained tokens; until approve
 
 Since 0.1.1, **Add Account** offers **Sign in with GitHub** (OAuth device flow) next to the token option. Click **Copy Code and Open GitHub**, paste the code on github.com, approve, and PullPing gets a token (scopes `repo` and `read:org`) without you creating one. Organizations that restrict OAuth apps block this token until an owner approves PullPing. Use a personal access token if a repository stays invisible.
 
+The token GitHub issues this way expires after 8 hours. Since 0.5.0 PullPing keeps the refresh token that comes with it (in your login keychain, next to the token) and renews it by itself, so the account no longer shows "Token rejected" every day. Accounts signed in with an earlier version need one more sign-in: **Add Account…**, then remove the old entry.
+
 ## Account status
 
 | Status | Meaning |

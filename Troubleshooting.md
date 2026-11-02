@@ -27,6 +27,8 @@ A fine-grained token only sees the repositories you selected, and an organizatio
 
 See [Accounts and tokens → Account status](Accounts-and-tokens#account-status). A rate limit clears by itself when GitHub resets it; PullPing resumes on its own.
 
+**"Token rejected" every day on a Sign in with GitHub account:** fixed in 0.5.0. GitHub sign-in tokens expire after 8 hours; PullPing now keeps the refresh token GitHub sends with them (in your login keychain) and renews the token by itself. Accounts signed in with an earlier version have no refresh token yet: sign in with GitHub once more (**Add Account…**, then remove the old entry). Personal access tokens are not affected.
+
 ## CI status is missing or wrong
 
 CI status may be incomplete with fine-grained tokens because of a gap in GitHub's Checks API. Use a classic token when CI matters.

@@ -16,6 +16,7 @@ brew install --cask roypadina/tap/pullping
 - **[Usage](Usage)**: what is tracked (issues too), the menu-bar panel, the main window, filters, row actions, shortcuts, `pullping://` links.
 - **[Accounts and tokens](Accounts-and-tokens)**: classic and fine-grained tokens, SSO, several accounts, rate limits.
 - **[Notifications](Notifications)**: Banner and Alert panels, review reminders, snooze, mute, hide, pause, phone pushes through ntfy.
+- **[Agent automations](Agent-Automations)**: start Claude Code or Codex on a pull request event: rules, agent hooks, Handle with Agent, linked sessions, the `pullping` command.
 - **[Permissions](Permissions)**: none, and what that means for tokens and login.
 - **[Troubleshooting](Troubleshooting)**: icon missing, nothing shows up, token problems, late or missing notifications.
 - **[FAQ](FAQ)**: what is tracked, issues, polling, Focus, GitHub Enterprise, privacy, going back a version.
@@ -43,6 +44,7 @@ The first sync of an account is silent: PullPing learns what already exists and 
 | Review reminders | A nudge every 15 to 240 minutes while your review is requested |
 | Snooze, mute, hide | From the panel, the menu bar and the main window |
 | Phone pushes | Optional, through [ntfy](https://ntfy.sh), chosen per kind of event |
+| Agent automations | Optional: start Claude Code or Codex in a terminal on a pull request event, from rules, agent hooks or the **Handle with Agent** button; asks first by default. See [Agent automations](Agent-Automations) |
 
 **Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Only `api.github.com` is contacted, plus your ntfy server if you set up phone notifications. No analytics.
 
