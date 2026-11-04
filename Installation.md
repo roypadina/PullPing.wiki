@@ -35,6 +35,8 @@ The Homebrew cask also puts the `pullping` command on your PATH (since 0.5.0), f
 
 ## Upgrade
 
+PullPing 0.6.0 and later check for a new version once a day and ask before installing it; tick **Automatically download and install updates** in that prompt to skip the question. Check by hand with **Check for Updates…** in the About window. An update installed this way needs no `xattr` step. Homebrew works too:
+
 ```bash
 brew upgrade --cask pullping
 ```
