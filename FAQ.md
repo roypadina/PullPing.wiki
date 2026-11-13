@@ -70,7 +70,7 @@ There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pul
 
 ## Can PullPing start Claude Code or Codex?
 
-Yes, since 0.5.0, and only when you set it up: a rule in **Settings → Automations**, a hook an agent adds with `pullping hook add`, or the **Handle with Agent** button on notifications. It opens the agent in Terminal, iTerm2, Ghostty, Ghostex or your own command line, asks first by default and never adds a permission flag. See [Agent automations](Agent-Automations).
+Yes, since 0.5.0, and only when you set it up: a rule in **Settings → Automations**, a hook an agent adds with `pullping hook add`, or the **Handle with Agent** button on notifications. It opens the agent in Terminal, iTerm2, Ghostty, Ghostex or your own command line, asks first by default and never adds a permission flag. The easiest way to set it up is to let your agent do it: **Settings → Automations → Copy Setup Prompt**, paste it into Claude Code or Codex. See [Agent automations](Agent-Automations).
 
 ## Why isn't it notarized?
 

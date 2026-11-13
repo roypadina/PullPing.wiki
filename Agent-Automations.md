@@ -4,6 +4,19 @@ Since 0.5.0, PullPing can start a local coding agent ([Claude Code](https://docs
 
 ![Settings: Automations](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-automations.png)
 
+## Set it up with your agent
+
+**The easiest way to configure all of this is to let your agent do it with you.** Paste this into Claude Code or Codex (or click **Settings → Automations → Copy Setup Prompt**): it reads PullPing's own setup guide and asks you one question at a time.
+
+```
+Set up PullPing agent automations with me. Run `pullping setup guide` (the app itself:
+/Applications/PullPing.app/Contents/MacOS/PullPing setup guide), read all of it, then follow it step by step:
+ask me each question, apply my answers with the pullping commands it lists, and verify at the end. Do not turn on
+anything that runs automatically, reads my agent history or posts to GitHub unless I say yes to that exact question.
+```
+
+The guide covers the agent and its wrapper command, where sessions open, your repository folders, the Handle with Agent button, linking sessions to pull requests, the prompts, optional rules, and a dry run at the end (`pullping handler run --pr <ref> --dry-run`). The copy the agent reads ships inside the app, so it matches your version; the same text is in the repo at [`docs/agent-setup.md`](https://github.com/roypadina/PullPing/blob/main/docs/agent-setup.md). `pullping setup status` shows what is set.
+
 ## Rules
 
 **Settings → Automations → Add Rule…** A rule says:
@@ -40,11 +53,12 @@ An automation asks by default: the notification gets a **Run …** button and st
 
 ![Notifications with agent buttons](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/notification-agent.png)
 
-Turn it on in **Settings → Automations → Handle with Agent** (or `pullping handler on`). The notifications you pick, and the pull request's menu, get a **Handle with Agent** button: one click starts your agent on that pull request or issue with a prompt you can edit (by default: read it with `gh`, work out what it needs, do it, ask when unsure).
+Turn it on in **Settings → Automations → Handle with Agent** (or `pullping handler on`). The notifications you pick, and the pull request's menu, get a **Handle with Agent** button: one click starts your agent on that pull request or issue with a prompt you can edit (by default: read it with `gh`, then the task of its scenario, see [Prompts](#prompts)).
 
 - **Which notifications:** **Edit…** picks the kinds of event (`pullping handler set --on <kind,…|all>`). By default all but CI passed, new commits, merged, closed, draft, title and label changes. Since 0.7.0 only events that need you show a notification at all (see [Notifications](Notifications#what-notifies-and-what-is-activity-only)), so the button appears on those; the pull request's menu always has it.
-- **Same choices as a rule:** agent, optional command, where it opens and the working directory (`{repo_dir}`).
+- **Same choices as a rule:** agent, optional command and the working directory (`{repo_dir}`). It opens with the default under [Open With](#open-with).
 - **With a linked session** the button becomes **Resume Session** and **New Session**.
+- **More choices:** the chevron next to the buttons, the pull request's **Handle with Agent ▸** menu (right-click a row, the detail toolbar, the **Pull Request** menu) list every Open With place and **Resume Without Prompt**, which continues the linked session without sending it anything (`pullping session resume --no-prompt`).
 - It never runs on its own and has no run limit; a second click while the terminal opens does nothing.
 
 ## Linked sessions
@@ -91,6 +105,10 @@ pullping session resume --pr <url>          # Resume Session from the shell, the
 
 `{worktree_dir}` is the worktree that has the pull request's branch checked out, else the main one; `{main_dir}` is the main worktree; `{repo_root}` is the repository folder that holds the clone. PullPing reads git's own files to find them and never creates worktrees. `pullping automations folders list` shows how many clones it finds; `folders add|rm <dir>` and `fallback <dir>` change the list.
 
+## Open With
+
+**Settings → Automations → Open With** (`pullping targets list|add|edit|default|rm`) holds up to 5 places where agent sessions open. The first is the default: the notification buttons, `pullping session resume` and every rule without its own choice (`--target <id>`) use it. Drag a row, or right-click it (Move Up, Move Down, Make Default), to change the order. A Ghostex entry has **Focus the session if it is already running** (on by default). Removing an entry that rules use asks first; those rules then use the default, and a run whose entry is gone says so in Recent Runs. `--launcher <app>` on `pullping rule|hook|handler` still works: it picks (or adds) the matching entry.
+
 ## Where it opens
 
 | Choice | How |
@@ -102,7 +120,7 @@ pullping session resume --pr <url>          # Resume Session from the shell, the
 
 **Resume in Ghostex.** When the session to resume is already open in Ghostex, a click (Resume Session, Run, or `pullping session resume`) focuses it instead of starting a second copy on the same transcript, and types `Read <prompt file> and act on it.` into its input without pressing Return: press Return there to send it. The run is recorded as "Ghostex (focused running session)". An automatic run never types into an open session: it turns into an ask with a **Go to Session** button, and Activity says "session is running in Ghostex: asked instead". Terminal, iTerm2, Ghostty and custom commands can't find the window that holds a session, so a resume there always opens a new one.
 
-Only installed apps are offered (`pullping launchers`); a rule whose app is gone shows "(not installed)" and its runs fail with that message. The script runs in your interactive login shell, so your PATH, functions and profile apply.
+Only installed apps are offered (`pullping launchers`); an entry whose app is gone shows "(not installed)" and its runs fail with that message. The script runs in your interactive login shell, so your PATH, functions and profile apply.
 
 ## The `pullping` command
 
@@ -117,7 +135,10 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 | `pullping rule add\|edit\|show\|list\|enable\|disable\|rm` | Rules |
 | `pullping hook add\|edit\|show\|list\|enable\|disable\|rm` | Hooks on one pull request or issue |
 | `pullping session set\|show\|list\|rm\|find\|resume` | Linked and earlier sessions |
-| `pullping handler show\|set\|on\|off` | Handle with Agent |
+| `pullping setup guide\|prompt\|status` | The agent setup: the guide, the prompt to paste, what is set |
+| `pullping handler show\|set\|on\|off` | Handle with Agent; `handler run --pr <ref> --dry-run` prints what a click would start |
+| `pullping targets list\|add\|edit\|default\|rm` | Open With |
+| `pullping prompts list\|show\|set\|reset` | The task text of each scenario |
 | `pullping run <id> --pr <ref>` | Run Automation now; `--dry-run` only prints what it would start |
 | `pullping runs` | Recent Runs |
 | `pullping automations on\|off\|status` | The Run Automations switch |
@@ -127,6 +148,12 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 Every reader and writer takes `--json` in the shape `automations.json` stores, so an agent can read an automation and write it back with flags. `pullping --help` and `pullping <command> --help` list every option (`--auto` starts without asking). It works while PullPing is not running: the app picks changes up within 30 seconds. Automations written from the command line are marked **CLI** in Settings, and the first time one is set to run automatically PullPing tells you.
 
 A Claude Code skill with these recipes is in the repo at [`docs/claude-skill/pullping`](https://github.com/roypadina/PullPing/blob/main/docs/claude-skill/pullping/SKILL.md); link that folder into `~/.claude/skills/`.
+
+## Prompts
+
+What the agent is asked depends on the run's **scenario**, what the pull request needs from you: Review requested, Re-review, Changes requested, New comments or a mention, CI failed, Conflicts or behind base, Ready to merge, Assigned to me, or Anything else. It comes from the notification's reason (the most important one when a panel holds several), else from where the pull request sits in Needs Me; `pullping run|session resume|handler run --scenario <id>` picks one.
+
+A prompt is a frame (the Handle with Agent prompt, or a rule's) with a `{task}` line, which becomes the scenario's task text. The built-in texts ask the agent to explain and propose, then wait for your OK: for a review, draft it and don't post it; for changes requested, explain each request, say whether it agrees, propose the fix and ask which to make; for CI failed, find the root cause and propose the smallest fix. **Settings → Automations → Prompts** shows each one (Built-in or Custom) with an editor, a placeholder list, Reset to Built-in and a preview of the whole prompt; `pullping prompts set <scenario> --file -` does the same. A prompt without `{task}` is used exactly as written, so a prompt you edited earlier behaves as it did until you add the line; a rule's editor has **Use the scenario's prompt** for it.
 
 ## Prompt placeholders
 
@@ -139,8 +166,13 @@ A Claude Code skill with these recipes is in the repo at [`docs/claude-skill/pul
 | `{event}`, `{event_label}` | `reviewApproved`, `Review approved`; `manual`, `Manual run` from the menu |
 | `{account}`, `{session_id}`, `{cwd}`, `{automation}` | Your login, the session being resumed, the working directory, the rule or hook name |
 | `{title}`, `{author}`, `{actor}`, `{summary}`, `{branch}` | Written by others on GitHub: control characters removed and shortened; prompts only |
+| `{task}` | The scenario's task text, filled in first; prompts only |
+| `{scenario}`, `{scenario_label}` | `changesRequested`, `Changes requested`; prompts only |
+| `{resume_note}` | On a resume, one sentence telling the agent to start from what changed since its last turn; empty for a new session |
+| `{event_url}` | The comment or review that triggered the run (an `https` link on the pull request's host), else `{pr_url}`; prompts only |
+| `{reviewed_sha}` | The commit of your last review, or empty; prompts only |
 
-The working directory takes the same placeholders except the five written by others, and `~`.
+The working directory takes the same placeholders except the five written by others and the six prompt-only ones, and `~`.
 
 ## Safety
 

@@ -120,4 +120,4 @@ For Shortcuts, Raycast or scripts:
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Notifications | Style per reason (what is asked of you), auto-hide time, sound, review reminders: [Notifications](Notifications) |
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |
-| Automations | Run Automations, Handle with Agent, rules, repository folders, agent hooks, linked sessions, recent runs: [Agent automations](Agent-Automations) |
+| Automations | Copy Setup Prompt, Run Automations, Handle with Agent, Open With, Prompts, rules, repository folders, agent hooks, linked sessions, recent runs: [Agent automations](Agent-Automations) |
