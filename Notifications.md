@@ -1,32 +1,47 @@
 # Notifications
 
-When something happens on a pull request or issue you are tracking, PullPing shows a small panel at the top right of the screen your mouse is on. It never takes keyboard focus, so typing in another app is never interrupted. Your own actions never notify you.
+When something on a pull request or issue you are tracking **needs you**, PullPing shows a small panel at the top right of the screen your mouse is on. It never takes keyboard focus, so typing in another app is never interrupted. Everything else is listed in [Activity](Usage#activity) without a panel. Your own actions never notify you.
 
 ![An Alert panel](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/notification-alert.png)
 
+## What notifies, and what is Activity only
+
+A panel means "do something". Each event gets a reason, or none:
+
+| Reason | When |
+|---|---|
+| Review requested | a review is requested from you |
+| Re-review | you are asked again after reviewing, or you requested changes (or your approval was dismissed) and the author pushed since |
+| Team review requested | a review is requested from a team of yours |
+| Changes requested | on your pull request |
+| CI failed | on your pull request |
+| Conflicts | your pull request starts conflicting with its base branch |
+| Mentioned | anywhere |
+| Assigned to you | anywhere |
+| New comments | comments and reviews on your pull requests and issues (and issues assigned to you) |
+| Ready to merge | your pull request is approved, its checks are green (or it has none) and GitHub says it can merge; also when that becomes true after CI passed |
+
+Everything else is **Activity only**: merges, closes, reopens, CI passed (unless it makes your pull request ready to merge), an approval while CI still runs, new commits (unless they make a re-review), labels, title and draft changes, a review dismissed elsewhere, comments on other people's pull requests that don't mention you. Automation rules and hooks still run on every kind of event, panel or not; an automation in Ask mode still shows its Run button.
+
 ## Styles: Off, Banner, Alert
 
-Set per kind of event in **Settings → Notifications**, separately for **Mine** (pull requests and issues you opened) and **Others** (ones you review, are assigned to, are mentioned in or comment on).
+Set per reason in **Settings → Notifications**.
 
 ![Settings: Notifications](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-notifications.png)
 
 | Style | Behavior |
 |---|---|
-| Off | No panel for this kind of event. |
+| Off | No panel for this reason (the event is still in Activity). |
 | Banner | Hides itself after 5, 8 (default), 12 or 20 seconds. Hovering pauses the timer. |
 | Alert | Stays until you act on it. |
 
-The kinds: comment added, mentioned, review approved, changes requested, review comments, review requested, assigned to me, new commits, CI passed, CI failed, ready for review, converted to draft, merged, closed, reopened, review dismissed, title changed and labels changed.
-
-Issues use the same kinds: comment added, mentioned, assigned to me, closed (the panel adds "as completed" or "as not planned"), reopened, title changed and labels changed. **Labels changed** covers a label added or removed, on pull requests and issues alike ("added bug", "removed needs-triage").
-
-**Defaults.** On your own pull requests and issues every event shows a banner, and changes requested, CI failed and merged show an alert. On the others, review requests, assignments and mentions show an alert; comments, reviews, merged and closed show a banner; the rest (labels changed included) stay off.
+**Defaults.** Alert for review requested, re-review, changes requested, CI failed, mentioned and assigned to you; Banner for team review requested, conflicts, new comments and ready to merge. Updating from 0.6 keeps your choices: each reason takes the stronger of the old per-kind styles behind it (review requested from "Review requested" on others' pull requests, ready to merge from "Review approved" and "CI passed" on yours, and so on), and a kind you had turned off stays off.
 
 Other settings on that tab: **Show Notifications** (the master switch: off means no panels and no reminders, the menu-bar count still updates), **Auto-hide banners after**, and **Play Sound** (a sound once when panels appear).
 
 ## One panel per pull request
 
-Several events on the same pull request merge into one panel ("2 new: requested changes, CI failed"). Up to four panels are shown; the rest collapse into "+N more". Clicking the panel's **Open** opens the pull request in your browser and marks it read.
+The panel's title is the reason ("Review requested", "Re-review needed", "Changes requested", "CI failed", "Ready to merge", "Mentioned"…), not the kind of event. Several events on the same pull request merge into one panel ("Changes requested · 2 updates"). Up to four panels are shown; the rest collapse into "+N more". Clicking the panel's **Open** opens the pull request in your browser and marks it read.
 
 Every action on a panel also exists in the menu-bar panel and the menus, for keyboard and VoiceOver use. New notifications are announced to VoiceOver.
 
@@ -41,7 +56,7 @@ Every action on a panel also exists in the menu-bar panel and the menus, for key
 
 ## Review reminders
 
-While your review is requested on an open, non-draft pull request, the "Review requested" panel shows again every 15, 30, 60 (default), 120 or 240 minutes, or never. Set it in **Settings → Notifications → Review Reminders → Remind me every**.
+While a review or re-review waits on you on an open, non-draft pull request (a team request too, while Team review requested isn't Off), the panel shows again every 15, 30, 60 (default), 120 or 240 minutes, or never: "Still waiting on your review (requested 3 h ago)", "Still waiting on your re-review". Set it in **Settings → Notifications → Review Reminders → Remind me every**.
 
 Reminders stop when you review, the request is removed, the pull request is merged or closed, or you mute or snooze it.
 
@@ -50,8 +65,8 @@ Reminders stop when you review, the request is removed, the pull request is merg
 | Action | Effect |
 |---|---|
 | Snooze | Silences its panels and reminders for a while (15 minutes, 1 hour, 3 hours, tomorrow 9:00). |
-| Mute | Keeps the pull request listed (under the **Muted** filter), silences its panels and reminders, and leaves it out of the menu-bar count. |
-| Hide | Removes it from every list and count (under the **Hidden** filter), but it still notifies you. |
+| Mute | Keeps the pull request listed (in its row with a Muted chip, and under **Muted & Hidden**), silences its panels and reminders, and leaves it out of the menu-bar count. |
+| Hide | Removes it from every list and count (only under **Muted & Hidden**), but it still notifies you. |
 | Stop tracking | Removes it and ignores it from then on. |
 
 Use these from the panel, the menu-bar panel's right-click menu or the main window. **Hide** and **Stop Tracking** have an Undo (**Edit → Undo**).
@@ -75,7 +90,7 @@ PullPing can also send pushes to your phone through [ntfy](https://ntfy.sh), an 
 Details:
 
 - **Same rules as panels:** never your own actions, never muted, snoozed or paused pull requests. Review reminders follow "Review requested". If **Show Notifications** is off, nothing is sent.
-- **Independent of the desktop style:** a kind can go to the phone only. Kinds that are set to Alert on the desktop go out at ntfy's high priority, the rest at default priority.
+- **Independent of the desktop panels:** chosen per kind of event, not per reason, so a merge or a passing CI run can still go to your phone though it shows no panel. A kind can go to the phone only. Kinds that are set to Alert on the desktop go out at ntfy's high priority, the rest at default priority.
 - **Tap to open:** tapping the notification opens the pull request or issue on GitHub.
 - **Access token (optional):** for a protected ntfy server. Kept in your login keychain, never in a file.
 - **Fallback topic URL (optional):** a full topic URL (`https://host/topic`) PullPing tries when your server times out or answers with an error. Also in the keychain. Fallback sends carry no access token.

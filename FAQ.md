@@ -6,7 +6,7 @@ Open pull requests that you opened, that are assigned to you, that request your 
 
 ## Does it track issues?
 
-Yes, since 0.4.0: open issues you opened, are assigned to, commented on or were mentioned in, with an **Issue** chip on the row and **Completed** or **Not planned** once closed. Comments, mentions, assignments, label changes, renames, reopening and closing notify like pull request events. **Settings → General → Track Issues** turns them off. See [Usage](Usage#issues).
+Yes, since 0.4.0: open issues you opened, are assigned to, commented on or were mentioned in, with an **Issue** chip on the row and **Completed** or **Not planned** once closed. Comments, mentions, assignments, label changes, renames, reopening and closing are tracked like pull request events; mentions, assignments and comments on your issues notify, the rest is in Activity. **Settings → General → Track Issues** turns them off. See [Usage](Usage#issues).
 
 ## Does it change anything on GitHub?
 
@@ -58,8 +58,12 @@ Not from 0.4.0 to 0.3.0. Version 0.3.0 cannot read the state and settings 0.4.0 
 
 ## Where can I see past notifications?
 
-In the main window's sidebar, under **Activity** (or **Activity** in the menu-bar icon's menu). It lists every event PullPing saw in the last 30 days, also the ones that showed no panel, with the reason (your own, muted, snoozed, paused, notifications off, or off in Settings), whether it went to your phone, and every automation run. `pullping activity` prints the same from the command line. See [Usage](Usage#activity).
+In the main window's sidebar, under **Activity** (or **Activity** in the menu-bar icon's menu). It lists every event PullPing saw in the last 30 days, also the ones that showed no panel (most of them: only what needs you notifies), whether it notified you or went to your phone, why one that needed you stayed quiet (muted, snoozed, paused, notifications off), and every automation run. **Needs Me** above the list shows only the events that asked something of you. `pullping activity` prints the same from the command line. See [Usage](Usage#activity).
 
+
+## Why did I stop getting notifications for merges (or CI passing)?
+
+Since 0.7.0 a notification means something needs you: a review, a fix on your pull request, a merge you can do, a mention or an assignment. A merge, a close, CI passing on its own, new commits and label changes ask nothing of you, so they are listed in **Activity** without a panel. CI passing that makes your pull request ready to merge still notifies ("Ready to merge"). Want a merge on your phone anyway? Tick **Merged** in **Settings → Phone**: phone pushes are still chosen per kind of event.
 ## Can I automate it?
 
 There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pullping://open?pr=<id>`, `pullping://refresh` and `pullping://settings`. See [Usage](Usage#pullping-links). Since 0.5.0 there is also the `pullping` command for automations (below).

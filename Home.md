@@ -27,7 +27,7 @@ brew install --cask roypadina/tap/pullping
 
 1. Install with the command above and open **PullPing** from `/Applications`. A menu-bar icon appears (no Dock icon). See [first launch](Installation#first-launch-not-notarized) if macOS blocks it.
 2. Add an account: **Add Account…** in the Welcome window, or **Settings → Accounts**. You need a personal access token: see [Accounts and tokens](Accounts-and-tokens).
-3. Click the menu-bar icon to see your pull requests and issues in three groups: Mine, To Review, Involved. **⌘1** opens the main window.
+3. Click the menu-bar icon to see what needs you: reviews to do, your pull requests to fix or merge, mentions. **⌘1** opens the main window.
 4. Choose how loud PullPing is in **Settings → Notifications**: Off, Banner or Alert for each kind of event. See [Notifications](Notifications).
 
 The first sync of an account is silent: PullPing learns what already exists and only tells you about what happens afterwards.
@@ -39,8 +39,8 @@ The first sync of an account is silent: PullPing learns what already exists and 
 | Every pull request you are in | Opened by you, assigned to you, your review requested (directly or through a team), or you commented, reviewed or were mentioned |
 | Issues too | Opened by you, assigned to you, or you commented or were mentioned; an **Issue** chip on the row, **Completed** or **Not planned** once closed; **Settings → General → Track Issues** turns them off |
 | Several accounts | Personal and work, each with its own token and label; one unified inbox or one inbox per account |
-| Menu-bar panel and main window | Mine, To Review, Involved; CI and review chips; unread dot; filters; search and a detail view in the main window |
-| Calm notification panels | Banner (hides itself) or Alert (stays) per kind of event (label changes included), never takes keyboard focus, one panel per pull request or issue |
+| Menu-bar panel and main window | Sorted by whose turn it is: Needs Me, My Pull Requests (Your Turn, Waiting on Others, Drafts), Reviews (Needs Your Review, Team Requests, Reviewed), Issues, Watching, Closed; a status chip per row; search and a detail view in the main window |
+| Calm notification panels | Only when something needs you; Banner (hides itself) or Alert (stays) per reason, never takes keyboard focus, one panel per pull request or issue; everything else in Activity |
 | Review reminders | A nudge every 15 to 240 minutes while your review is requested |
 | Snooze, mute, hide | From the panel, the menu bar and the main window |
 | Phone pushes | Optional, through [ntfy](https://ntfy.sh), chosen per kind of event |

@@ -42,7 +42,7 @@ An automation asks by default: the notification gets a **Run …** button and st
 
 Turn it on in **Settings → Automations → Handle with Agent** (or `pullping handler on`). The notifications you pick, and the pull request's menu, get a **Handle with Agent** button: one click starts your agent on that pull request or issue with a prompt you can edit (by default: read it with `gh`, work out what it needs, do it, ask when unsure).
 
-- **Which notifications:** **Edit…** picks the kinds of event (`pullping handler set --on <kind,…|all>`). By default all but CI passed, new commits, merged, closed, draft, title and label changes.
+- **Which notifications:** **Edit…** picks the kinds of event (`pullping handler set --on <kind,…|all>`). By default all but CI passed, new commits, merged, closed, draft, title and label changes. Since 0.7.0 only events that need you show a notification at all (see [Notifications](Notifications#what-notifies-and-what-is-activity-only)), so the button appears on those; the pull request's menu always has it.
 - **Same choices as a rule:** agent, optional command, where it opens and the working directory (`{repo_dir}`).
 - **With a linked session** the button becomes **Resume Session** and **New Session**.
 - It never runs on its own and has no run limit; a second click while the terminal opens does nothing.
@@ -77,7 +77,7 @@ pullping session find --pr <url> --link     # prints up to 3 sessions and their 
 pullping session resume --pr <url>          # Resume Session from the shell, then stop
 ```
 
-`session resume` refuses a session whose transcript changed in the last 2 minutes (probably open in another terminal; `--force` starts it anyway), the calling session itself, and a second hand-off on the same pull request within a minute.
+`session resume` refuses a session whose transcript changed in the last 2 minutes (probably open in another terminal; `--force` starts it anyway; with Ghostex as Handle with Agent's app, one open there is focused instead and the prompt line typed in), the calling session itself, and a second hand-off on the same pull request within a minute.
 
 ## Repository folders
 
@@ -97,8 +97,10 @@ pullping session resume --pr <url>          # Resume Session from the shell, the
 |---|---|
 | Terminal, iTerm2 | Open the run's script file |
 | Ghostty | A new window through its AppleScript dictionary (macOS asks once to let PullPing control Ghostty) |
-| Ghostex | `ghostex create-session --start`, in the Ghostex project that holds the folder (else the first one) |
+| Ghostex | `ghostex create-session --start`, in the Ghostex project that holds the folder (else the first one); the new session comes to the front |
 | Custom command | Your launch line with `{script}`, `{cwd}`, `{title}`, `{prompt_file}` and `{agent_command}`, for any other terminal (WezTerm, kitty, Alacritty, cmux, …) |
+
+**Resume in Ghostex.** When the session to resume is already open in Ghostex, a click (Resume Session, Run, or `pullping session resume`) focuses it instead of starting a second copy on the same transcript, and types `Read <prompt file> and act on it.` into its input without pressing Return: press Return there to send it. The run is recorded as "Ghostex (focused running session)". An automatic run never types into an open session: it turns into an ask with a **Go to Session** button, and Activity says "session is running in Ghostex: asked instead". Terminal, iTerm2, Ghostty and custom commands can't find the window that holds a session, so a resume there always opens a new one.
 
 Only installed apps are offered (`pullping launchers`); a rule whose app is gone shows "(not installed)" and its runs fail with that message. The script runs in your interactive login shell, so your PATH, functions and profile apply.
 
