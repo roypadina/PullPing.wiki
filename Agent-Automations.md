@@ -97,7 +97,7 @@ pullping session resume --pr <url>          # Resume Session from the shell, the
 |---|---|
 | Terminal, iTerm2 | Open the run's script file |
 | Ghostty | A new window through its AppleScript dictionary (macOS asks once to let PullPing control Ghostty) |
-| Ghostex | `ghostex terminal` |
+| Ghostex | `ghostex create-session --start`, in the Ghostex project that holds the folder (else the first one) |
 | Custom command | Your launch line with `{script}`, `{cwd}`, `{title}`, `{prompt_file}` and `{agent_command}`, for any other terminal (WezTerm, kitty, Alacritty, cmux, …) |
 
 Only installed apps are offered (`pullping launchers`); a rule whose app is gone shows "(not installed)" and its runs fail with that message. The script runs in your interactive login shell, so your PATH, functions and profile apply.
