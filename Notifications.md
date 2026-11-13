@@ -90,7 +90,7 @@ PullPing can also send pushes to your phone through [ntfy](https://ntfy.sh), an 
 Details:
 
 - **Same rules as panels:** never your own actions, never muted, snoozed or paused pull requests. Review reminders follow "Review requested". If **Show Notifications** is off, nothing is sent.
-- **Independent of the desktop panels:** chosen per kind of event, not per reason, so a merge or a passing CI run can still go to your phone though it shows no panel. A kind can go to the phone only. Kinds that are set to Alert on the desktop go out at ntfy's high priority, the rest at default priority.
+- **Independent of the desktop panels:** chosen per kind of event, not per reason, so a merge or a passing CI run can still go to your phone though it shows no panel. A kind can go to the phone only. An event whose reason is set to Alert on the desktop (Settings → Notifications) goes out at ntfy's high priority, the rest at default priority.
 - **Tap to open:** tapping the notification opens the pull request or issue on GitHub.
 - **Access token (optional):** for a protected ntfy server. Kept in your login keychain, never in a file.
 - **Fallback topic URL (optional):** a full topic URL (`https://host/topic`) PullPing tries when your server times out or answers with an error. Also in the keychain. Fallback sends carry no access token.

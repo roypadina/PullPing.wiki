@@ -33,7 +33,7 @@ Every tracked item lives in one place, decided from GitHub's state:
 
 | Row | Sections | What lands there |
 |---|---|---|
-| **My Pull Requests** | Your Turn | changes requested, CI failed, conflicts with the base branch, or approved but behind it under strict branch protection ("Behind base: update branch"); approved, checks green (or none) and mergeable: "Ready to merge" |
+| **My Pull Requests** | Your Turn | changes requested, CI failed, conflicts with the base branch, or approved but behind it under strict branch protection ("Behind base: update branch"; not with auto-merge or the merge queue, which update it themselves); approved, checks green (or none) and mergeable: "Ready to merge" |
 | | Waiting on Others | waiting for reviewers ("Waiting on @alice, @bob"), for CI, or for auto-merge / the merge queue |
 | | Drafts | your drafts (collapsed) |
 | **Reviews** | Needs Your Review | review requested from you; re-review: requested again, or you requested changes (or your approval was dismissed) and the author pushed since |
