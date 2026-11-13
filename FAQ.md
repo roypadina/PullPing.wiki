@@ -10,7 +10,7 @@ Yes, since 0.4.0: open issues you opened, are assigned to, commented on or were 
 
 ## Does it change anything on GitHub?
 
-No. PullPing only reads: it runs read-only queries against the GitHub API. It never comments, reviews, merges or closes anything.
+Only when you click Post. PullPing reads: it runs read-only queries against the GitHub API. The one write is a review from a [background run](Agent-Automations#background-runs-and-drafts)'s draft: you open the draft, edit it, choose Comment, Request changes or Approve, and click Post; PullPing then posts that one review with the account's token. Background runs are off by default, and no setting, rule or command posts on its own. PullPing never merges, closes or pushes anything.
 
 ## Can I use several GitHub accounts?
 

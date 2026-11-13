@@ -18,6 +18,10 @@ Because the panels are not system notifications, they do not appear in System Se
 - **Tokens:** your login keychain, one item per account (`com.padina.pullping.token.<id>`). The optional ntfy access token and fallback topic URL are there too (`com.padina.pullping.ntfy-token`, `com.padina.pullping.ntfy-fallback`).
 - **Your data:** `~/Library/Application Support/PullPing` (pull request and issue titles, activity, your mute and snooze choices) and the app's preferences (`com.padina.pullping`). It stays on your Mac.
 
+## What PullPing writes on GitHub
+
+Nothing, unless you turn on background runs and click **Post** in a draft window: then one review, as the account that tracks the pull request (its token's `repo` scope covers it). See [Background runs and drafts](Agent-Automations#background-runs-and-drafts).
+
 ## What PullPing contacts
 
 Only `api.github.com`, `github.com` (Sign in with GitHub and the daily update check, whose download comes from `release-assets.githubusercontent.com`) and `avatars.githubusercontent.com` (account pictures). Plus your ntfy server, once you set up phone notifications. No analytics, no telemetry, no crash reporting.

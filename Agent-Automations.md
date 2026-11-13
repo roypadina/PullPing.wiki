@@ -155,6 +155,16 @@ What the agent is asked depends on the run's **scenario**, what the pull request
 
 A prompt is a frame (the Handle with Agent prompt, or a rule's) with a `{task}` line, which becomes the scenario's task text. The built-in texts ask the agent to explain and propose, then wait for your OK: for a review, draft it and don't post it; for changes requested, explain each request, say whether it agrees, propose the fix and ask which to make; for CI failed, find the root cause and propose the smallest fix. **Settings → Automations → Prompts** shows each one (Built-in or Custom) with an editor, a placeholder list, Reset to Built-in and a preview of the whole prompt; `pullping prompts set <scenario> --file -` does the same. A prompt without `{task}` is used exactly as written, so a prompt you edited earlier behaves as it did until you add the line; a rule's editor has **Use the scenario's prompt** for it.
 
+## Background runs and drafts
+
+Off by default (**Settings → Automations → Background Runs**, or `pullping background on`). Then every pull request's **Handle with Agent ▸** menu ends with **In Background**: **Review in Background** (others' open pull requests that are not drafts) and **Summarize**. A rule can run in the background too: **Run: Review in the background** in the rule editor, or `pullping rule add … --background review`, for example on `reviewRequested` for others' pull requests (one review per head commit).
+
+PullPing fetches the pull request's diff and discussion into the run's folder, then starts your agent without a terminal: Claude Code with `-p --restricted --tools Read,Grep,Glob`, no MCP server and the run's folder as an extra directory (Claude Code 2.1.248 or later); Codex with `exec --sandbox read-only --ignore-user-config --ignore-rules` and web search off. The agent can read the diff, the discussion and your clone; it cannot run commands (Codex: only read-only ones), reach the network or write. Its answer is checked like any input from outside (sizes, the verdict, inline comments against the diff's lines) and becomes a **draft**.
+
+The **Review draft ready** notification has **Review Draft…**, **Open Session** and **Discard**. The draft window lets you edit the text and pick **Comment**, **Request changes** or **Approve** (the agent's suggestion is preselected). Post sends one review with the account that tracks the pull request, pinned to the commit the agent reviewed. Return only posts a comment; Approve and Request changes are refused when the pull request moved since (Run Again drafts a new one). The first post per account asks once. Nothing is posted any other way: no setting, rule or command does it. Open Session resumes the agent's session in a terminal, without a prompt. Summaries show as a notification with Copy. A pull request's details (**Agent Draft**) and its Activity line keep the draft reachable for 7 days.
+
+Limits: 2 runs at once, 10 waiting, 20 a day (Settings), 10 minutes per run. `pullping background list|cancel`, `pullping drafts list|show|discard`; `pullping background run review --pr <ref> --dry-run` prints the agent's command line and prompt.
+
 ## Prompt placeholders
 
 | Placeholder | Value |
@@ -186,4 +196,6 @@ An automation lets an event on GitHub start a process on your Mac, so PullPing k
 - **Agents' automations show.** Automations written by agents are marked **CLI**, and the first time one is set to run automatically PullPing tells you.
 - **The usual switches apply.** Pause, mute, snooze, hide and turning an account off stop automations too. An automatic rule with an empty **Only from** runs for anyone who can comment on the repository.
 
-Rules, hooks, Handle with Agent and linked sessions live in `~/Library/Application Support/PullPing/automations.json`; each run's prompt and script go in `runs/` beside it, readable only by you, and are deleted after 7 days.
+- **Background runs only read and post nothing.** See [Background runs and drafts](#background-runs-and-drafts): read-only tools, no shell or network, the answer checked as untrusted input, and a review reaches GitHub only through your click on Post. The pull request's own text is written by its author, who would gain from an approval, so the person reading the draft is the control.
+
+Rules, hooks, Handle with Agent and linked sessions live in `~/Library/Application Support/PullPing/automations.json`; each run's prompt and script go in `runs/` beside it, readable only by you, and are deleted after 7 days, like background runs' folders and drafts.
