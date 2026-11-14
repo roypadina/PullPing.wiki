@@ -112,7 +112,7 @@ When it is due (checked every 30 seconds, also for reminders that came due while
 | Mark as read or unread / Mark all as read | ⇧⌘U / ⌥⇧⌘U | U |
 | Mute or unmute | ⌃⌘M | M |
 | Hide or unhide | ⌃⌘H | H |
-| Remind Me… | ⌃⌘R | R |
+| Remind Me ▸ Custom… | ⌃⌘R | R |
 | Stop tracking | ⌘⌫ | |
 | Settings | ⌘, | |
 

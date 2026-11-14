@@ -66,7 +66,7 @@ In the main window's sidebar, under **Activity** (or **Activity** in the menu-ba
 Since 0.7.0 a notification means something needs you: a review, a fix on your pull request, a merge you can do, a mention or an assignment. A merge, a close, CI passing on its own, new commits and label changes ask nothing of you, so they are listed in **Activity** without a panel. CI passing that makes your pull request ready to merge still notifies ("Ready to merge"). Want a merge on your phone anyway? Tick **Merged** in **Settings → Phone**: phone pushes are still chosen per kind of event.
 ## How do I change a shortcut?
 
-Menu shortcuts: open **Settings → Shortcuts → Open Keyboard Settings…**, then under **Keyboard Shortcuts → App Shortcuts** add PullPing and type the menu title exactly, for example `Mark as Read` (a toggling item has two titles: add `Mark as Unread` too). The single keys (O, U, M, H, R) cannot be changed; **Settings → Shortcuts → Single-key shortcuts** turns them off.
+Menu shortcuts: open **Settings → Shortcuts → Open Keyboard Settings…**, then under **Keyboard Shortcuts → App Shortcuts** add PullPing and type the menu title exactly, for example `Mark as Read` (a toggling item has two titles: add `Mark as Unread` too). ⌃⌘R belongs to **Custom…** inside the **Remind Me** submenu, so type `Custom…` (with the ellipsis character) to change it. The single keys (O, U, M, H, R) cannot be changed; **Settings → Shortcuts → Single-key shortcuts** turns them off.
 
 ## Can I automate it?
 
