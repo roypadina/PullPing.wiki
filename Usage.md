@@ -20,9 +20,9 @@ Since 0.4.0, open issues are tracked too: ones you opened, are assigned to, comm
 
 Click the menu-bar icon. It opens on **Needs Me**: what waits on you, in **To Review** (reviews and re-reviews asked of you or your team), **Your Pull Requests** (to fix or to merge, or with new comments) and **Mentions & Assigned**. Below them, collapsed, **Waiting on Others** (your pull requests waiting on reviewers, CI or auto-merge) and **Reviewed** (pull requests you reviewed). Each row shows the repository and number, the account it belongs to, the title, a status chip that says whose turn it is ("Re-review · 2 pushes since your review", "Changes requested by @carol", "Approved · Ready to merge"), CI status (on issues: **Issue**, then **Completed** or **Not planned** once closed), the latest activity and an unread dot.
 
-- **Accounts:** with several accounts, switch between **All** and each account at the top. The choice is remembered.
-- **Filter:** the menu at the top right picks any sidebar row: Needs Me, My Pull Requests, Reviews, Issues, Watching, Closed, Muted & Hidden. Remembered too.
-- **Header:** spells out what needs you, for example "1 to review · 1 to re-review · 1 changes requested".
+- **Accounts:** with several accounts, switch between **All** and each account at the top ("Work 3 •": [numbers and dots](#numbers-and-dots)). The choice is remembered.
+- **Filter:** the menu at the top right picks any sidebar row: Needs Me, My Pull Requests, Reviews, Issues, Watching, Closed, Muted & Hidden; each shows its number and dot. A dot beside the menu means another filter has something new. Remembered too.
+- **Header:** spells out what needs you in the selected account, for example "1 to review · 1 to re-review · 1 changes requested", and how many items have something new ("2 new").
 - **Keyboard:** arrow keys move, **↩** opens the selected pull request in your browser, **⌘↩** opens it in the main window, **Esc** closes the panel.
 - **Right-click a row:** Open in Browser, Mark as Read, Mute, Hide, Snooze and Stop Tracking.
 - **Activity** at the bottom opens the [Activity](#activity) list.
@@ -50,6 +50,10 @@ Every tracked item lives in one place, decided from GitHub's state:
 
 By default the number is the **Needs Me** list: review and re-review requests, unread assignments and mentions, your own pull requests with changes requested, failed CI, conflicts, new comments, or ready to merge, and new comments on issues you opened or are assigned to. **Settings → General → Count in the Menu Bar** has a switch per reason (**Assigned to me** among them). In **Settings → General → Menu bar count** you can count everything unread instead, or show no number.
 
+### Numbers and dots
+
+Everywhere a group of items is named (the icon, account segments, filters, sidebar rows) PullPing shows two things: a **number**, how many items need you, and a **dot**, something there happened that you have not opened yet (a comment, a review, CI, a merge, by someone else). The number stays until the GitHub state changes; the dot goes when you open the item in the browser, select it in the main window for a second, or **Mark as Read** it. Opening the panel or switching filters clears nothing. Muted, hidden and snoozed items light no group dot (a snoozed one lights it again when the snooze ends); their own row keeps its dot. On the menu-bar icon the dot is drawn into the glyph; **Settings → General → Show a dot for new activity** turns it off (it is off with the "All unread" count, which already counts unread).
+
 ### Right-click the menu-bar icon (or ⋯ in the panel)
 
 Both open the same menu: Open PullPing, Activity, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, Support on Ko-fi and Quit. Control-click works too.
@@ -60,7 +64,7 @@ Both open the same menu: Open PullPing, Activity, Refresh Now, Mark All as Read,
 
 Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing again.
 
-- **Sidebar:** Mail-style. The same rows for **All Accounts** and for each account (see [Whose turn it is](#whose-turn-it-is)), with counts: Needs Me counts everything that needs you, My Pull Requests its Your Turn section, Reviews its review requests, Issues the issues that need you. Activity shows a dot while it has entries you haven't seen. Prefer one inbox per account? **Settings → General → Inbox → Per account.** Unified lists all accounts together, then each account.
+- **Sidebar:** Mail-style. The same rows for **All Accounts** and for each account (see [Whose turn it is](#whose-turn-it-is)), with counts and dots ([numbers and dots](#numbers-and-dots)): Needs Me counts everything that needs you, My Pull Requests its Your Turn section, Reviews its review requests, Issues the issues that need you; the dot covers every item the row lists. A collapsed account shows a dot when anything in it is new. Activity shows a dot while it has entries you haven't seen. Prefer one inbox per account? **Settings → General → Inbox → Per account.** Unified lists all accounts together, then each account.
 - **List:** the row's sections. The search field searches every row and groups the results under their row's name.
 - **Detail:** the selected pull request with whose turn it is ("Your turn: Re-review needed"), its reviewers (with the commit a review was left on when the pull request moved on since), checks and recent activity (an issue shows its activity only), and the buttons Open in Browser, Mark as Read, Mute, Hide and Stop Tracking.
 
@@ -116,7 +120,7 @@ For Shortcuts, Raycast or scripts:
 
 | Tab | What is in it |
 |---|---|
-| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count and the reasons it counts, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count and the reasons it counts, the menu-bar dot for new activity, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Notifications | Style per reason (what is asked of you), auto-hide time, sound, review reminders: [Notifications](Notifications) |
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |
