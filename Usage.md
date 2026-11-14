@@ -18,13 +18,13 @@ Since 0.4.0, open issues are tracked too: ones you opened, are assigned to, comm
 
 ![Status panel](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/status-panel.png)
 
-Click the menu-bar icon. It opens on **Needs Me**: what waits on you, in **To Review** (reviews and re-reviews asked of you or your team), **Your Pull Requests** (to fix or to merge, or with new comments) and **Mentions & Assigned**. Below them, collapsed, **Waiting on Others** (your pull requests waiting on reviewers, CI or auto-merge) and **Reviewed** (pull requests you reviewed). Each row shows the repository and number, the account it belongs to, the title, a status chip that says whose turn it is ("Re-review · 2 pushes since your review", "Changes requested by @carol", "Approved · Ready to merge"), CI status (on issues: **Issue**, then **Completed** or **Not planned** once closed), the latest activity and an unread dot.
+Click the menu-bar icon. It opens on **Needs Me**: what waits on you, in **To Review** (reviews and re-reviews asked of you or your team), **Your Pull Requests** (to fix or to merge, or with new comments) and **Mentions, Assigned & Reminders**. Below them, collapsed, **Waiting on Others** (your pull requests waiting on reviewers, CI or auto-merge) and **Reviewed** (pull requests you reviewed). Each row shows the repository and number, the account it belongs to, the title, a status chip that says whose turn it is ("Re-review · 2 pushes since your review", "Changes requested by @carol", "Approved · Ready to merge"), CI status (on issues: **Issue**, then **Completed** or **Not planned** once closed), the latest activity and an unread dot.
 
 - **Accounts:** with several accounts, switch between **All** and each account at the top ("Work 3 •": [numbers and dots](#numbers-and-dots)). The choice is remembered.
 - **Filter:** the menu at the top right picks any sidebar row: Needs Me, My Pull Requests, Reviews, Issues, Watching, Closed, Muted & Hidden; each shows its number and dot. A dot beside the menu means another filter has something new. Remembered too.
 - **Header:** spells out what needs you in the selected account, for example "1 to review · 1 to re-review · 1 changes requested", and how many items have something new ("2 new").
-- **Keyboard:** arrow keys move, **↩** opens the selected pull request in your browser, **⌘↩** opens it in the main window, **Esc** closes the panel.
-- **Right-click a row:** Open in Browser, Mark as Read, Mute, Hide, Snooze and Stop Tracking.
+- **Keyboard:** arrow keys move (⇧↑/⇧↓ extend the selection), **↩** opens the selected pull requests in your browser, **⌘↩** opens the one selected in the main window, **Esc** closes the panel. The [single keys](#shortcuts) O, U, M, H and R work here too.
+- **Right-click a row:** Open in Browser, Mark as Read (Mark as Unread once read), Remind Me, Mute, Hide, Snooze Notifications and Stop Tracking. With several rows selected (⌘-click, ⇧-click) it acts on all of them.
 - **Activity** at the bottom opens the [Activity](#activity) list.
 
 ### Whose turn it is
@@ -44,7 +44,7 @@ Every tracked item lives in one place, decided from GitHub's state:
 | **Closed** | | merged and closed, kept for a few days |
 | **Muted & Hidden** | Muted · Hidden | shown only when it holds something; muted ones also stay in their own row |
 
-**Needs Me** gathers the items that need you from all of them: everything in Your Turn and Needs Your Review, team requests, unread mentions and assignments, and new comments on your pull requests and issues. It is the menu-bar number. Needs Me and the "your turn" sections list the oldest waiting first (they are queues); the others list the latest activity first. Only commenting on a pull request that changes later puts it under Reviewed ("You commented · updated since"), not in Needs Me.
+**Needs Me** gathers the items that need you from all of them: everything in Your Turn and Needs Your Review, team requests, unread mentions and assignments, new comments on your pull requests and issues, and [reminders](#remind-me) that are due. It is the menu-bar number. Needs Me and the "your turn" sections list the oldest waiting first (they are queues); the others list the latest activity first. Only commenting on a pull request that changes later puts it under Reviewed ("You commented · updated since"), not in Needs Me.
 
 ### The number on the icon
 
@@ -52,7 +52,7 @@ By default the number is the **Needs Me** list: review and re-review requests, u
 
 ### Numbers and dots
 
-Everywhere a group of items is named (the icon, account segments, filters, sidebar rows) PullPing shows two things: a **number**, how many items need you, and a **dot**, something there happened that you have not opened yet (a comment, a review, CI, a merge, by someone else). The number stays until the GitHub state changes; the dot goes when you open the item in the browser, select it in the main window for a second, or **Mark as Read** it. Opening the panel or switching filters clears nothing. Muted, hidden and snoozed items light no group dot (a snoozed one lights it again when the snooze ends); their own row keeps its dot. On the menu-bar icon the dot is drawn into the glyph; **Settings → Menu Bar → Show a dot for new activity** turns it off (it is off with the "All unread" count, which already counts unread).
+Everywhere a group of items is named (the icon, account segments, filters, sidebar rows) PullPing shows two things: a **number**, how many items need you, and a **dot**, something there happened that you have not opened yet (a comment, a review, CI, a merge, by someone else). The number stays until the GitHub state changes; the dot goes when you open the item in the browser, select it in the main window (at once by default: **Settings → General → Inbox → Mark as read when selected**, also after 1, 2 or 5 seconds, or Never), or **Mark as Read** it. **Mark as Unread** brings the dot back. Opening the panel or switching filters clears nothing. Muted, hidden and snoozed items light no group dot (a snoozed one lights it again when the snooze ends); their own row keeps its dot. On the menu-bar icon the dot is drawn into the glyph; **Settings → Menu Bar → Show a dot for new activity** turns it off (it is off with the "All unread" count, which already counts unread).
 
 ### Right-click the menu-bar icon (or ⋯ in the panel)
 
@@ -65,8 +65,9 @@ Both open the same menu: Open PullPing, Activity, Refresh Now, Mark All as Read,
 Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing again.
 
 - **Sidebar:** Mail-style. The same rows for **All Accounts** and for each account (see [Whose turn it is](#whose-turn-it-is)), with counts and dots ([numbers and dots](#numbers-and-dots)): Needs Me counts everything that needs you, My Pull Requests its Your Turn section, Reviews its review requests, Issues the issues that need you; the dot covers every item the row lists. A collapsed account shows a dot when anything in it is new. Activity shows a dot while it has entries you haven't seen. Prefer one inbox per account? **Settings → General → Inbox → Per account.** Unified lists all accounts together, then each account.
-- **List:** the row's sections. The search field searches every row and groups the results under their row's name.
-- **Detail:** the selected pull request with whose turn it is ("Your turn: Re-review needed"), its reviewers (with the commit a review was left on when the pull request moved on since), checks and recent activity (an issue shows its activity only), and the buttons Open in Browser, Mark as Read, Mute, Hide and Stop Tracking.
+- **List:** the row's sections. The search field searches every row and groups the results under their row's name. In Needs Me the selected row stays in place until you move on, even when reading it ended its reason (a mention, new comments, a reminder).
+- **Detail:** the selected pull request with whose turn it is ("Your turn: Re-review needed"), its reviewers (with the commit a review was left on when the pull request moved on since), checks and recent activity (an issue shows its activity only), and the buttons Open in Browser and Mark as Read (or Unread), with Remind Me, Mute, Hide, Snooze Notifications and Stop Tracking under **⋯**.
+- **Several at once:** ⌘-click, ⇧-click, ⇧↑/⇧↓ or ⌘A select several rows. The right-click menu, the **Pull Request** menu and the single keys act on all of them; the detail shows "N Items Selected", what they need, and Mark as Read, Open in Browser and More. A multi-selection is never marked read by itself, and opening more than 10 in the browser asks first.
 
 ## Activity
 
@@ -88,22 +89,34 @@ Entries are kept for 30 days (**Settings → General → Keep activity for**: 7,
 
 | Action | Effect |
 |---|---|
-| Mark as read | Clears the unread dot; **⇧⌘U**. Mark all as read: **⌥⇧⌘U**. |
-| Snooze | Silences its panels and reminders for 15 minutes, 1 hour, 3 hours or until tomorrow 9:00. |
+| Mark as read / Mark as unread | One command (**⇧⌘U**, **U**): clears the unread dot, or brings it back; when a mention, a comment on your pull request or a reminder had put it in Needs Me, it is back there. Mark all as read: **⌥⇧⌘U**. |
+| Remind Me | In 1 hour, 3 hours, tomorrow at 9:00, next week at 9:00, or **Custom…** (**⌃⌘R**, **R**). See [Remind Me](#remind-me). |
+| Snooze Notifications | Silences its panels and reminders for 15 minutes, 1 hour, 3 hours or until tomorrow 9:00. |
 | Mute | Keeps it listed, silences panels and reminders, leaves it out of the menu-bar count. Find it under the **Muted** filter. |
 | Hide | Removes it from every list and count, but it still notifies you. Find it under **Hidden**. Undo available. |
 | Stop tracking | Removes it and ignores it from then on. **Edit → Undo** brings it back; **Settings → General → Reset Ignored Pull Requests** clears the whole ignore list. |
 
+## Remind Me
+
+**Remind Me ▸** (right-click menu, **Pull Request** menu, the detail's **⋯**) brings an item back to you later: in 1 hour, in 3 hours, tomorrow at 9:00, next week at 9:00 (7 days from today), or **Custom…** for any date and time (in the sheet, Return sets it: **R** then **↩** is tomorrow 9:00). Setting a reminder marks the item read; setting another replaces it; **Clear Reminder** removes it. Until then the row shows "Remind Tomorrow, 9:00 AM".
+
+When it is due (checked every 30 seconds, also for reminders that came due while PullPing was closed), the item becomes new and needs you: "PullPing reminded you" in its activity and in Activity, a **Reminder** chip, a place in Needs Me (under Mentions, Assigned & Reminders unless something else already put it there) and in the count, and an Alert panel titled **Reminder** (see [Notifications](Notifications)). Reading the item ends it; Mark as Unread brings it back. A reminder is lost when you stop tracking the item, or when a merged or closed one leaves the list first; a switched-off account keeps its reminders until it is on again.
+
 ## Shortcuts
 
-| Command | Shortcut |
-|---|---|
-| Refresh now | ⌘R |
-| Open the main window | ⌘1 |
-| Open in browser | ⇧⌘O |
-| Mark as read / Mark all as read | ⇧⌘U / ⌥⇧⌘U |
-| Stop tracking | ⌘⌫ |
-| Settings | ⌘, |
+| Command | Menu | Single key |
+|---|---|---|
+| Refresh now | ⌘R | |
+| Open the main window | ⌘1 | |
+| Open in browser | ⇧⌘O | O or ↩ |
+| Mark as read or unread / Mark all as read | ⇧⌘U / ⌥⇧⌘U | U |
+| Mute or unmute | ⌃⌘M | M |
+| Hide or unhide | ⌃⌘H | H |
+| Remind Me… | ⌃⌘R | R |
+| Stop tracking | ⌘⌫ | |
+| Settings | ⌘, | |
+
+**Single keys** work while a pull request list has keyboard focus, in the main window and the menu-bar panel (not while typing in the search field), on the selected rows; VoiceOver says what changed ("Marked as read", "Muted"…). They work on non-Latin keyboard layouts such as Hebrew too. **Settings → Shortcuts** lists every shortcut and has the switch that turns the single keys off. To change a menu shortcut, see [the FAQ](FAQ#how-do-i-change-a-shortcut).
 
 Refresh now checks immediately, at most once every 10 seconds. PullPing also checks after your Mac wakes and when the network comes back.
 

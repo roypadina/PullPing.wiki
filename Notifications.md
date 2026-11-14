@@ -60,14 +60,17 @@ While a review or re-review waits on you on an open, non-draft pull request (a t
 
 Reminders stop when you review, the request is removed, the pull request is merged or closed, or you mute or snooze it.
 
-## Snooze, mute, hide, stop tracking
+## Remind Me, snooze, mute, hide, stop tracking
 
 | Action | Effect |
 |---|---|
-| Snooze | Silences its panels and reminders for a while (15 minutes, 1 hour, 3 hours, tomorrow 9:00). |
+| Remind Me | At the time you pick, the item is new and in Needs Me again, with an Alert panel titled **Reminder** ([Remind Me](Usage#remind-me)). |
+| Snooze Notifications | Silences its panels and reminders for a while (15 minutes, 1 hour, 3 hours, tomorrow 9:00). |
 | Mute | Keeps the pull request listed (in its row with a Muted chip, and under **Muted & Hidden**), silences its panels and reminders, and leaves it out of the menu-bar count. |
 | Hide | Removes it from every list and count (only under **Muted & Hidden**), but it still notifies you. |
 | Stop tracking | Removes it and ignores it from then on. |
+
+Snooze keeps an item quiet until a time and does nothing then; Remind Me brings it back to you at a time. A **Reminder** panel is always an Alert and always counts in Needs Me (no setting); it shows nothing while notifications are off or paused, or the item is muted or snoozed, but the item still becomes new. Tick **Reminder** in Settings → Phone to get it on your phone too.
 
 Use these from the panel, the menu-bar panel's right-click menu or the main window. **Hide** and **Stop Tracking** have an Undo (**Edit → Undo**).
 
