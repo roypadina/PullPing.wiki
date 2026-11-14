@@ -120,7 +120,8 @@ For Shortcuts, Raycast or scripts:
 
 | Tab | What is in it |
 |---|---|
-| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, Show in the Menu Bar, menu-bar count and the reasons it counts, the menu-bar dot for new activity, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+| Menu Bar | Show in the Menu Bar, the menu-bar count and the reasons it counts, the menu-bar dot for new activity: [Numbers and dots](#numbers-and-dots) |
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Notifications | Style per reason (what is asked of you), auto-hide time, sound, review reminders: [Notifications](Notifications) |
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |

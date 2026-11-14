@@ -8,7 +8,7 @@ PullPing is signed with a self-made certificate, not notarized. Open **System Se
 
 - Open PullPing again from `/Applications`: it brings up its window even without the icon.
 - Check **System Settings → Menu Bar**: PullPing may be switched off there, or hidden by a menu-bar manager or the notch. With many menu-bar items, macOS hides the ones that do not fit.
-- **Settings → General → Show in the Menu Bar** must be on.
+- **Settings → Menu Bar → Show in the Menu Bar** must be on.
 
 ## No pull requests show up
 
