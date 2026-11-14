@@ -78,7 +78,7 @@ Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing agai
 - review reminders,
 - every automation run and Handle with Agent launch (**Ran …** or **Failed: …**, with the error; **Asked: …** when an automatic run found its session open in Ghostex and asked instead).
 
-The control above the list filters it: **All**, **Needs Me** (events that asked something of you), **My PRs**, **Reviews**, **Runs**. Entries since your last visit are under **New**; leaving Activity (another row, or another window) marks them seen. Right-click a row for **Open in Browser** or **Copy Link**.
+The filter button in the toolbar (filled while a filter is on) narrows it: **All**, **Needs Me** (events that asked something of you), **My PRs**, **Reviews**, **Runs**. Entries since your last visit are under **New**; leaving Activity (another row, or another window) marks them seen. Right-click a row for **Open in Browser** or **Copy Link**.
 
 Newest first, by day, with search (repository, number, title, who, automation). Select a row to see its pull request in the detail; double-click or Return opens it in the browser, also once PullPing no longer tracks it. A newly tracked pull request's earlier history is not listed (it would flood the list); the first sync of an account adds nothing either.
 
