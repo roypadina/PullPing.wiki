@@ -143,10 +143,13 @@ For Shortcuts, Raycast or scripts:
 
 | Tab | What is in it |
 |---|---|
-| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
-| Menu Bar | Show in the Menu Bar, the menu-bar count and the reasons it counts, the menu-bar dot for new activity: [Numbers and dots](#numbers-and-dots) |
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Repositories | Track Issues, Track Issues in My Repositories, Other Repositories and Excluded Repositories ([Issues](#issues)); Muted Repositories, each with Unmute |
 | Notifications | Style per reason (what is asked of you), auto-hide time, sound, review reminders: [Notifications](Notifications) |
+| Menu Bar | Show in the Menu Bar, the menu-bar count and the reasons it counts, the menu-bar dot for new activity: [Numbers and dots](#numbers-and-dots) |
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |
 | Automations | Copy Setup Prompt, Run Automations, Handle with Agent, Open With, Prompts, rules, repository folders, agent hooks, linked sessions, recent runs: [Agent automations](Agent-Automations) |
+| Shortcuts | Every keyboard shortcut (menu shortcuts and single keys), Single-key shortcuts on or off, Open Keyboard Settings… to change a menu shortcut: [Shortcuts](#shortcuts) |
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+
+![Settings → Repositories: Track Issues, Track Issues in My Repositories, Other Repositories, Excluded Repositories and the Muted Repositories list with Unmute buttons](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-repositories.png)

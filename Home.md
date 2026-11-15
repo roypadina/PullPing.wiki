@@ -28,7 +28,7 @@ brew install --cask roypadina/tap/pullping
 1. Install with the command above and open **PullPing** from `/Applications`. A menu-bar icon appears (no Dock icon). See [first launch](Installation#first-launch-not-notarized) if macOS blocks it.
 2. Add an account: **Add Account…** in the Welcome window, or **Settings → Accounts**. You need a personal access token: see [Accounts and tokens](Accounts-and-tokens).
 3. Click the menu-bar icon to see what needs you: reviews to do, your pull requests to fix or merge, mentions. **⌘1** opens the main window.
-4. Choose how loud PullPing is in **Settings → Notifications**: Off, Banner or Alert for each kind of event. See [Notifications](Notifications).
+4. Choose how loud PullPing is in **Settings → Notifications**: Off, Banner or Alert for each reason. See [Notifications](Notifications).
 
 The first sync of an account is silent: PullPing learns what already exists and only tells you about what happens afterwards.
 
