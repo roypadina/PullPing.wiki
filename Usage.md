@@ -50,6 +50,8 @@ Every tracked item lives in one place, decided from GitHub's state:
 
 By default the number is the **Needs Me** list: review and re-review requests, unread assignments and mentions, your own pull requests with changes requested, failed CI, conflicts, new comments, or ready to merge, and new comments on issues you opened or are assigned to. **Settings → Menu Bar → Count in the Menu Bar** has a switch per reason (**Assigned to me** among them). In **Settings → Menu Bar → Menu bar count** you can count everything unread instead, or show no number.
 
+![Settings: Menu Bar, with Show in the Menu Bar, Menu bar count set to Pull requests that need me, the dot for new activity, and a Count in the Menu Bar switch per reason](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-menu-bar.png)
+
 ### Numbers and dots
 
 Everywhere a group of items is named (the icon, account segments, filters, sidebar rows) PullPing shows two things: a **number**, how many items need you, and a **dot**, something there happened that you have not opened yet (a comment, a review, CI, a merge, by someone else). The number stays until the GitHub state changes; the dot goes when you open the item in the browser, select it in the main window (at once by default: **Settings → General → Inbox → Mark as read when selected**, also after 1, 2 or 5 seconds, or Never), or **Mark as Read** it. **Mark as Unread** brings the dot back. Opening the panel or switching filters clears nothing. Muted, hidden and snoozed items light no group dot (a snoozed one lights it again when the snooze ends); their own row keeps its dot. On the menu-bar icon the dot is drawn into the glyph; **Settings → Menu Bar → Show a dot for new activity** turns it off (it is off with the "All unread" count, which already counts unread).
@@ -117,6 +119,8 @@ When it is due (checked every 30 seconds, also for reminders that came due while
 | Settings | ⌘, | |
 
 **Single keys** work while a pull request list has keyboard focus, in the main window and the menu-bar panel (not while typing in the search field), on the selected rows; VoiceOver says what changed ("Marked as read", "Muted"…). They work on non-Latin keyboard layouts such as Hebrew too. **Settings → Shortcuts** lists every shortcut and has the switch that turns the single keys off. To change a menu shortcut, see [the FAQ](FAQ#how-do-i-change-a-shortcut).
+
+![Settings: Shortcuts, with the Single-key shortcuts switch and each pull request and app command with its menu shortcut and single key](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-shortcuts.png)
 
 Refresh now checks immediately, at most once every 10 seconds. PullPing also checks after your Mac wakes and when the network comes back.
 

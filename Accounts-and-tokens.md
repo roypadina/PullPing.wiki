@@ -27,7 +27,7 @@ If a classic token lacks both `repo` and `public_repo`, PullPing still adds the 
 
 - **Resource owner:** your user, or the organization (one token per organization).
 - **Repository access:** All repositories, or select the ones you want.
-- **Permissions:** Pull requests: Read, Issues: Read, Commit statuses: Read, Checks: Read. Metadata: Read is implied.
+- **Permissions:** Pull requests: Read, Issues: Read, Commit statuses: Read, Checks: Read. Metadata: Read is implied. Posting a draft review ([Background runs and drafts](Agent-Automations#background-runs-and-drafts)) needs Pull requests: Read and write; a classic token with `repo` already covers it.
 
 Organizations may require an admin to approve fine-grained tokens; until approved, the token sees only public data. CI status may be incomplete with fine-grained tokens (GitHub lists the Checks API as a gap), so use a classic token when CI matters.
 

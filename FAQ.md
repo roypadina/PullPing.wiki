@@ -34,11 +34,11 @@ No. The panels are PullPing's own windows, and macOS offers no API to detect Foc
 
 ## Can it count something other than "needs me"?
 
-Yes: **Settings → Menu Bar → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, from your team, assigned to you (while the assignment is unread), changes requested, CI failed, unread mentions, new comments or reviews on your pull requests and issues, ready to merge. This setting is for the menu-bar icon only: the numbers in the panel and the main window always count what needs you, and a dot marks new activity ([Numbers and dots](Usage#numbers-and-dots)).
+Yes: **Settings → Menu Bar → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, re-review (re-requested, or updated after you requested changes), review requested from your team, changes requested, CI failed, conflicts, unread mentions, assigned to you (while the assignment is unread), new comments or reviews on your pull requests and issues, ready to merge. This setting is for the menu-bar icon only: the numbers in the panel and the main window always count what needs you, and a dot marks new activity ([Numbers and dots](Usage#numbers-and-dots)).
 
 ## What does Hide do, compared with Mute?
 
-Mute keeps the pull request listed but silences its panels and reminders and leaves it out of the count. Hide removes it from every list and count but it still notifies you. Stop Tracking removes it and ignores it from then on. See [Notifications](Notifications#snooze-mute-hide-stop-tracking).
+Mute keeps the pull request listed but silences its panels and reminders and leaves it out of the count. Hide removes it from every list and count but it still notifies you. Stop Tracking removes it and ignores it from then on. See [Notifications](Notifications#remind-me-snooze-mute-hide-stop-tracking).
 
 ## Does it work with GitHub Enterprise Server?
 
