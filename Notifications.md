@@ -18,7 +18,7 @@ A panel means "do something". Each event gets a reason, or none:
 | Conflicts | your pull request starts conflicting with its base branch |
 | Mentioned | anywhere |
 | Assigned to you | anywhere |
-| New issue | someone else opens an issue in a repository you watch (Settings → General → Track Issues in My Repositories, Other Repositories); issues already open when watching began never notify |
+| New issue | someone else opens an issue in a repository you watch (Settings → Repositories → Track Issues in My Repositories, Other Repositories, minus Excluded Repositories); issues already open when watching began never notify |
 | New comments | comments and reviews on your pull requests and issues (and issues assigned to you, and issues in repositories you watch) |
 | Ready to merge | your pull request is approved, its checks are green (or it has none) and GitHub says it can merge; also when that becomes true after CI passed |
 
@@ -68,6 +68,7 @@ Reminders stop when you review, the request is removed, the pull request is merg
 | Remind Me | At the time you pick, the item is new and in Needs Me again, with an Alert panel titled **Reminder** ([Remind Me](Usage#remind-me)). |
 | Snooze Notifications | Silences its panels and reminders for a while (15 minutes, 1 hour, 3 hours, tomorrow 9:00). |
 | Mute | Keeps the pull request listed (in its row with a Muted chip, and under **Muted & Hidden**), silences its panels and reminders, and leaves it out of the menu-bar count. |
+| Mute owner/name | The same for every pull request and issue of the repository, including ones tracked later (a new pull request or issue there arrives muted: Activity lists it as "Not shown: muted"); none starts an automation on its own. Unmute it from any of its rows or in **Settings → Repositories**; unmuting one item only notifies for that one again. **Edit → Undo** reverses both. |
 | Hide | Removes it from every list and count (only under **Muted & Hidden**), but it still notifies you. |
 | Stop tracking | Removes it and ignores it from then on. |
 

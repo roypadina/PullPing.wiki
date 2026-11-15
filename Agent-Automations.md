@@ -21,7 +21,7 @@ The guide covers the agent and its wrapper command, where sessions open, your re
 
 **Settings → Automations → Add Rule…** A rule says:
 
-- **Events:** the kinds of event it reacts to (comment added, CI failed, review approved, …; `pullping kinds` lists them). **New issue** (`issueOpened`, since 0.7.0) fires when someone else opens an issue in a repository you watch (Settings → General → Track Issues in My Repositories): for example `pullping rule add --name "Triage new issues" --on issueOpened --repos 'octo-org/*'`. It never fires on an issue you opened, so a **Mine** rule never matches it.
+- **Events:** the kinds of event it reacts to (comment added, CI failed, review approved, …; `pullping kinds` lists them). **New issue** (`issueOpened`, since 0.7.0) fires when someone else opens an issue in a repository you watch (Settings → Repositories → Track Issues in My Repositories): for example `pullping rule add --name "Triage new issues" --on issueOpened --repos 'octo-org/*'`. It never fires on an issue you opened, so a **Mine** rule never matches it.
 - **Pull requests:** Any, Mine (pull requests and issues you opened) or Others; optionally only some repositories (`owner/name` or `owner/*`) and only events by some logins (**Only from**).
 - **Mode:** Ask (default) or Run automatically. See [Ask or run](#ask-or-run).
 - **Agent:** Claude or Codex, with an optional **Command** that replaces `claude` or `codex` (a wrapper function, for example).

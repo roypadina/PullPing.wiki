@@ -6,11 +6,15 @@ Open pull requests that you opened, that are assigned to you, that request your 
 
 ## Which issues does PullPing track?
 
-Since 0.4.0, open issues you opened, are assigned to, commented on or were mentioned in, with an **Issue** chip on the row and **Completed** or **Not planned** once closed. Since 0.7.0 also every open issue in the repositories your accounts own (**Settings → General → Track Issues in My Repositories**, on by default) and in the **Other Repositories** you add (`owner/name` or `owner/*`, at most 20); they stay under **Issues ▸ In My Repositories** while open. Comments, mentions, assignments, label changes, renames, reopening and closing are tracked like pull request events; a new issue in your repositories, mentions, assignments and comments on your issues (and on issues in your repositories) notify, the rest is in Activity. **Settings → General → Track Issues** turns them all off. See [Usage](Usage#issues).
+Since 0.4.0, open issues you opened, are assigned to, commented on or were mentioned in, with an **Issue** chip on the row and **Completed** or **Not planned** once closed. Since 0.7.0 also every open issue in the repositories your accounts own (**Settings → Repositories → Track Issues in My Repositories**, on by default) and in the **Other Repositories** you add (`owner/name` or `owner/*`, at most 20); they stay under **Issues ▸ In My Repositories** while open. Comments, mentions, assignments, label changes, renames, reopening and closing are tracked like pull request events; a new issue in your repositories, mentions, assignments and comments on your issues (and on issues in your repositories) notify, the rest is in Activity. **Settings → Repositories → Track Issues** turns them all off. See [Usage](Usage#issues).
 
 ## Why no notification for issues that were already open?
 
 PullPing remembers when it started watching each repository (or `owner/*`): when you updated, added the repository, or turned the switch back on. Issues opened before that are listed quietly, marked read; only issues opened after it notify, also one opened while your Mac was off. Issues you open yourself never notify you.
+
+## Can I watch issues in only some of my repositories?
+
+Yes, two ways, both in **Settings → Repositories**. List the ones to leave out under **Excluded Repositories** (`owner/name`, at most 20). Or turn **Track Issues in My Repositories** off and list the ones you want under **Other Repositories**. Either way, issues you opened, are assigned to or are mentioned in stay tracked. See [Usage](Usage#issues).
 
 ## What if my repositories have more than 500 open issues?
 
@@ -47,6 +51,10 @@ Yes: **Settings → Menu Bar → Menu bar count**: pull requests that need you (
 ## What does Hide do, compared with Mute?
 
 Mute keeps the pull request listed but silences its panels and reminders and leaves it out of the count. Hide removes it from every list and count but it still notifies you. Stop Tracking removes it and ignores it from then on. See [Notifications](Notifications#remind-me-snooze-mute-hide-stop-tracking).
+
+## Can I silence one repository?
+
+Yes: right-click any of its pull requests or issues and choose **Mute owner/name** (also in the **Pull Request** menu). Everything in it, new pull requests and issues too, stays listed but never notifies, never counts and never starts an automation on its own. You can still unmute one item of it. Unmute the repository the same way or in **Settings → Repositories**; **Edit → Undo** reverses it. To stop seeing its issues at all, use Excluded Repositories (above). To see only one repository for a moment, use the **Repository** filter in the window's toolbar or the panel's filter menu.
 
 ## Does it work with GitHub Enterprise Server?
 

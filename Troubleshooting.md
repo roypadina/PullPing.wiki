@@ -15,7 +15,7 @@ PullPing is signed with a self-made certificate, not notarized. Open **System Se
 1. **Settings → Accounts:** is the account **Connected**? Is its **Enabled** switch on? See the status table in [Accounts and tokens](Accounts-and-tokens#account-status).
 2. **Token scopes.** A classic token needs `repo` (or `public_repo`) and `read:org`. A fine-grained token needs the permissions listed in [Accounts and tokens](Accounts-and-tokens#fine-grained-token), and its resource owner must be the user or organization that owns the repositories.
 3. **Organizations with SSO:** authorize the token for each organization (Configure SSO on the token).
-4. **Which pull requests count:** open ones you opened, are assigned to, were asked to review, commented on, reviewed or were mentioned in. Merged and closed ones disappear after the retention time (Settings → General). Issues show only while **Settings → General → Track Issues** is on. See [Usage](Usage#which-pull-requests-are-tracked).
+4. **Which pull requests count:** open ones you opened, are assigned to, were asked to review, commented on, reviewed or were mentioned in. Merged and closed ones disappear after the retention time (Settings → General). Issues show only while **Settings → Repositories → Track Issues** is on. See [Usage](Usage#which-pull-requests-are-tracked).
 5. **Filters:** check the filter and the account switch at the top of the panel; a pull request you muted is under **Muted**, one you hid under **Hidden**. **Settings → General → Reset Ignored Pull Requests** brings back ones you chose to stop tracking.
 6. **Refresh now** (⌘R) and wait a few seconds.
 
