@@ -18,7 +18,8 @@ A panel means "do something". Each event gets a reason, or none:
 | Conflicts | your pull request starts conflicting with its base branch |
 | Mentioned | anywhere |
 | Assigned to you | anywhere |
-| New comments | comments and reviews on your pull requests and issues (and issues assigned to you) |
+| New issue | someone else opens an issue in a repository you watch (Settings → General → Track Issues in My Repositories, Other Repositories); issues already open when watching began never notify |
+| New comments | comments and reviews on your pull requests and issues (and issues assigned to you, and issues in repositories you watch) |
 | Ready to merge | your pull request is approved, its checks are green (or it has none) and GitHub says it can merge; also when that becomes true after CI passed |
 
 Everything else is **Activity only**: merges, closes, reopens, CI passed (unless it makes your pull request ready to merge), an approval while CI still runs, new commits (unless they make a re-review), labels, title and draft changes, a review dismissed elsewhere, comments on other people's pull requests that don't mention you. Automation rules and hooks still run on every kind of event, panel or not; an automation in Ask mode still shows its Run button.
@@ -35,7 +36,7 @@ Set per reason in **Settings → Notifications**.
 | Banner | Hides itself after 5, 8 (default), 12 or 20 seconds. Hovering pauses the timer. |
 | Alert | Stays until you act on it. |
 
-**Defaults.** Alert for review requested, re-review, changes requested, CI failed, mentioned and assigned to you; Banner for team review requested, conflicts, new comments and ready to merge. Updating from 0.6 keeps your choices: each reason takes the stronger of the old per-kind styles behind it (review requested from "Review requested" on others' pull requests, ready to merge from "Review approved" and "CI passed" on yours, and so on), and a kind you had turned off stays off.
+**Defaults.** Alert for review requested, re-review, changes requested, CI failed, mentioned, assigned to you and new issue; Banner for team review requested, conflicts, new comments and ready to merge. Updating from 0.6 keeps your choices: each reason takes the stronger of the old per-kind styles behind it (review requested from "Review requested" on others' pull requests, ready to merge from "Review approved" and "CI passed" on yours, and so on), and a kind you had turned off stays off.
 
 Other settings on that tab: **Show Notifications** (the master switch: off means no panels and no reminders, the menu-bar count still updates), **Auto-hide banners after**, and **Play Sound** (a sound once when panels appear).
 

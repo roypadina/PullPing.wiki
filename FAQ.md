@@ -4,13 +4,21 @@
 
 Open pull requests that you opened, that are assigned to you, that request your review (directly or through a team), or that you commented on, reviewed or were mentioned in. Merged and closed ones stay for 1, 3 (default), 7 or 14 days so a late comment still reaches you.
 
-## Does it track issues?
+## Which issues does PullPing track?
 
-Yes, since 0.4.0: open issues you opened, are assigned to, commented on or were mentioned in, with an **Issue** chip on the row and **Completed** or **Not planned** once closed. Comments, mentions, assignments, label changes, renames, reopening and closing are tracked like pull request events; mentions, assignments and comments on your issues notify, the rest is in Activity. **Settings → General → Track Issues** turns them off. See [Usage](Usage#issues).
+Since 0.4.0, open issues you opened, are assigned to, commented on or were mentioned in, with an **Issue** chip on the row and **Completed** or **Not planned** once closed. Since 0.7.0 also every open issue in the repositories your accounts own (**Settings → General → Track Issues in My Repositories**, on by default) and in the **Other Repositories** you add (`owner/name` or `owner/*`, at most 20); they stay under **Issues ▸ In My Repositories** while open. Comments, mentions, assignments, label changes, renames, reopening and closing are tracked like pull request events; a new issue in your repositories, mentions, assignments and comments on your issues (and on issues in your repositories) notify, the rest is in Activity. **Settings → General → Track Issues** turns them all off. See [Usage](Usage#issues).
+
+## Why no notification for issues that were already open?
+
+PullPing remembers when it started watching each repository (or `owner/*`): when you updated, added the repository, or turned the switch back on. Issues opened before that are listed quietly, marked read; only issues opened after it notify, also one opened while your Mac was off. Issues you open yourself never notify you.
+
+## What if my repositories have more than 500 open issues?
+
+PullPing starts with the 500 newest open issues of the watched repositories and then follows every newer one; older ones are not listed. Issues you are part of are tracked as before, whatever their age.
 
 ## Does it change anything on GitHub?
 
-Only when you click Post. PullPing reads: it runs read-only queries against the GitHub API. The one write is a review from a [background run](Agent-Automations#background-runs-and-drafts)'s draft: you open the draft, edit it, choose Comment, Request changes or Approve, and click Post; PullPing then posts that one review with the account's token. Background runs are off by default, and no setting, rule or command posts on its own. PullPing never merges, closes or pushes anything.
+Only when you click Post. PullPing reads: it runs read-only queries against the GitHub API. The only writes come from a [background run](Agent-Automations#background-runs-and-drafts)'s draft: you open the draft, edit it, choose Comment, Request changes or Approve, and click Post; PullPing then posts that one review with the account's token. A triage draft on an issue posts one comment the same way (Post Comment). Background runs are off by default, and no setting, rule or command posts on its own. PullPing never merges, closes or pushes anything.
 
 ## Can I use several GitHub accounts?
 
@@ -34,7 +42,7 @@ No. The panels are PullPing's own windows, and macOS offers no API to detect Foc
 
 ## Can it count something other than "needs me"?
 
-Yes: **Settings → Menu Bar → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, re-review (re-requested, or updated after you requested changes), review requested from your team, changes requested, CI failed, conflicts, unread mentions, assigned to you (while the assignment is unread), new comments or reviews on your pull requests and issues, ready to merge. This setting is for the menu-bar icon only: the numbers in the panel and the main window always count what needs you, and a dot marks new activity ([Numbers and dots](Usage#numbers-and-dots)).
+Yes: **Settings → Menu Bar → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, re-review (re-requested, or updated after you requested changes), review requested from your team, changes requested, CI failed, conflicts, unread mentions, assigned to you (while the assignment is unread), new issues in your repositories (until read), new comments or reviews on your pull requests and issues, ready to merge. This setting is for the menu-bar icon only: the numbers in the panel and the main window always count what needs you, and a dot marks new activity ([Numbers and dots](Usage#numbers-and-dots)).
 
 ## What does Hide do, compared with Mute?
 

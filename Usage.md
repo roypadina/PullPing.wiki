@@ -10,9 +10,11 @@ The first sync of an account is silent: PullPing learns what already exists, and
 
 ### Issues
 
-Since 0.4.0, open issues are tracked too: ones you opened, are assigned to, commented on or were mentioned in. They have their own **Issues** row (Assigned to Me, Opened by Me, Mentioned) and show in Needs Me while something on them is unread, with an **Issue** chip on the row; a closed issue shows **Completed** or **Not planned** and stays for the same retention time. Mentions, assignments and comments on your issues notify; label changes, renames, reopening and closing are listed in Activity (see [Notifications](Notifications)). Issues have no reviewers, checks or review reminders.
+Since 0.4.0, open issues are tracked too: ones you opened, are assigned to, commented on or were mentioned in. They have their own **Issues** row (Assigned to Me, Opened by Me, In My Repositories, Mentioned) and show in Needs Me while something on them is unread, with an **Issue** chip on the row; a closed issue shows **Completed** or **Not planned** and stays for the same retention time. Mentions, assignments and comments on your issues notify; label changes, renames, reopening and closing are listed in Activity (see [Notifications](Notifications)). Issues have no reviewers, checks or review reminders.
 
 **Settings → General → Track Issues** (on by default) turns them off and removes them from the lists. Issues you were already part of when you update, or when you turn the switch back on, arrive quietly, marked read.
+
+Since 0.7.0, PullPing also tracks every open issue in the repositories your accounts own (**Settings → General → Track Issues in My Repositories**, on by default), and in **Other Repositories** you add (`owner/name`, or `owner/*` for every repository of a user or organization; at most 20; type them separated by commas and press Return). They stay under **Issues ▸ In My Repositories** while they are open, read or not. When someone else opens a new one, you get a **New issue** notification (an Alert by default), it shows "New issue by @alice" and counts in Needs Me (**Issues in My Repositories**, "to triage") until you read it; Mark as Unread and Remind Me bring it back. Comments by others on these issues count as new comments, like on your own. Issues that were already open when PullPing started watching a repository (the update, a repository added later, the switch turned back on) are listed quietly; an issue opened while your Mac was off still notifies the next time PullPing checks. More than 500 open issues in the watched repositories: PullPing starts with the 500 newest and follows every newer one. Removing a repository (or turning the switch off) removes its issues, except ones you are part of.
 
 ## The menu-bar panel
 
@@ -39,16 +41,16 @@ Every tracked item lives in one place, decided from GitHub's state:
 | **Reviews** | Needs Your Review | review requested from you; re-review: requested again, or you requested changes (or your approval was dismissed) and the author pushed since |
 | | Team Requests | review requested from a team of yours only |
 | | Reviewed | you reviewed and nothing is asked of you now ("You approved · updated since") |
-| **Issues** | Assigned to Me · Opened by Me · Mentioned | open issues (with Track Issues on) |
+| **Issues** | Assigned to Me · Opened by Me · In My Repositories · Mentioned | open issues (with Track Issues on); In My Repositories: issues in repositories you watch |
 | **Watching** | | open pull requests you commented on or were mentioned or assigned in, without a review role |
 | **Closed** | | merged and closed, kept for a few days |
 | **Muted & Hidden** | Muted · Hidden | shown only when it holds something; muted ones also stay in their own row |
 
-**Needs Me** gathers the items that need you from all of them: everything in Your Turn and Needs Your Review, team requests, unread mentions and assignments, new comments on your pull requests and issues, and [reminders](#remind-me) that are due. It is the menu-bar number. Needs Me and the "your turn" sections list the oldest waiting first (they are queues); the others list the latest activity first. Only commenting on a pull request that changes later puts it under Reviewed ("You commented · updated since"), not in Needs Me.
+**Needs Me** gathers the items that need you from all of them: everything in Your Turn and Needs Your Review, team requests, unread mentions and assignments, new comments on your pull requests and issues, new issues in your repositories (their own section, **Issues in My Repositories**), and [reminders](#remind-me) that are due. It is the menu-bar number. Needs Me and the "your turn" sections list the oldest waiting first (they are queues); the others list the latest activity first. Only commenting on a pull request that changes later puts it under Reviewed ("You commented · updated since"), not in Needs Me.
 
 ### The number on the icon
 
-By default the number is the **Needs Me** list: review and re-review requests, unread assignments and mentions, your own pull requests with changes requested, failed CI, conflicts, new comments, or ready to merge, and new comments on issues you opened or are assigned to. **Settings → Menu Bar → Count in the Menu Bar** has a switch per reason (**Assigned to me** among them). In **Settings → Menu Bar → Menu bar count** you can count everything unread instead, or show no number.
+By default the number is the **Needs Me** list: review and re-review requests, unread assignments and mentions, your own pull requests with changes requested, failed CI, conflicts, new comments, or ready to merge, new issues in your repositories, and new comments on issues you opened, are assigned to or that are in your repositories. **Settings → Menu Bar → Count in the Menu Bar** has a switch per reason (**Assigned to me** among them). In **Settings → Menu Bar → Menu bar count** you can count everything unread instead, or show no number.
 
 ![Settings: Menu Bar, with Show in the Menu Bar, Menu bar count set to Pull requests that need me, the dot for new activity, and a Count in the Menu Bar switch per reason](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-menu-bar.png)
 
@@ -137,7 +139,7 @@ For Shortcuts, Raycast or scripts:
 
 | Tab | What is in it |
 |---|---|
-| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), Track Issues, how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), Track Issues, Track Issues in My Repositories and Other Repositories, how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
 | Menu Bar | Show in the Menu Bar, the menu-bar count and the reasons it counts, the menu-bar dot for new activity: [Numbers and dots](#numbers-and-dots) |
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Notifications | Style per reason (what is asked of you), auto-hide time, sound, review reminders: [Notifications](Notifications) |

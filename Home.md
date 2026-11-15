@@ -37,7 +37,7 @@ The first sync of an account is silent: PullPing learns what already exists and 
 | Feature | What you get |
 |---|---|
 | Every pull request you are in | Opened by you, assigned to you, your review requested (directly or through a team), or you commented, reviewed or were mentioned |
-| Issues too | Opened by you, assigned to you, or you commented or were mentioned; an **Issue** chip on the row, **Completed** or **Not planned** once closed; **Settings → General → Track Issues** turns them off |
+| Issues too | Opened by you, assigned to you, or you commented or were mentioned, plus every open issue in your repositories (a **New issue** notification when someone opens one); an **Issue** chip on the row, **Completed** or **Not planned** once closed; **Settings → General → Track Issues** turns them off |
 | Several accounts | Personal and work, each with its own token and label; one unified inbox or one inbox per account |
 | Menu-bar panel and main window | Sorted by whose turn it is: Needs Me, My Pull Requests (Your Turn, Waiting on Others, Drafts), Reviews (Needs Your Review, Team Requests, Reviewed), Issues, Watching, Closed; a status chip per row; search and a detail view in the main window |
 | Calm notification panels | Only when something needs you; Banner (hides itself) or Alert (stays) per reason, never takes keyboard focus, one panel per pull request or issue; everything else in Activity |
