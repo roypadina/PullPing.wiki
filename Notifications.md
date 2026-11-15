@@ -68,7 +68,7 @@ Reminders stop when you review, the request is removed, the pull request is merg
 | Remind Me | At the time you pick, the item is new and in Needs Me again, with an Alert panel titled **Reminder** ([Remind Me](Usage#remind-me)). |
 | Snooze Notifications | Silences its panels and reminders for a while (15 minutes, 1 hour, 3 hours, tomorrow 9:00). |
 | Mute | Keeps the pull request listed (in its row with a Muted chip, and under **Muted & Hidden**), silences its panels and reminders, and leaves it out of the menu-bar count. |
-| Mute owner/name | The same for every pull request and issue of the repository, including ones tracked later (a new pull request or issue there arrives muted: Activity lists it as "Not shown: muted"); none starts an automation on its own. Unmute it from any of its rows or in **Settings → Repositories**; unmuting one item only notifies for that one again. **Edit → Undo** reverses both. |
+| Mute owner/name | The same for every pull request and issue of the repository, including ones tracked later (a new pull request or issue there arrives muted: Activity lists it as "Not shown: muted"); none starts an automation on its own. Unmute it from any of its rows or in **Settings → Repositories**; unmuting one item only notifies for that one again. **Edit → Undo** reverses Mute owner/name and Unmute owner/name. |
 | Hide | Removes it from every list and count (only under **Muted & Hidden**), but it still notifies you. |
 | Stop tracking | Removes it and ignores it from then on. |
 
