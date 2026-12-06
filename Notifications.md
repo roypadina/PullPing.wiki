@@ -34,7 +34,7 @@ Set per reason in **Settings → Notifications**.
 |---|---|
 | Off | No panel for this reason (the event is still in Activity). |
 | Banner | Hides itself after 5, 8 (default), 12 or 20 seconds. Hovering pauses the timer. |
-| Alert | Stays until you act on it. |
+| Alert | Stays until you act on it. A review request, re-review or reminder panel also closes by itself once the review no longer waits on you. |
 
 **Defaults.** Alert for review requested, re-review, changes requested, CI failed, mentioned, assigned to you and new issue; Banner for team review requested, conflicts, new comments and ready to merge. Updating from 0.6 keeps your choices: each reason takes the stronger of the old per-kind styles behind it (review requested from "Review requested" on others' pull requests, ready to merge from "Review approved" and "CI passed" on yours, and so on), and a kind you had turned off stays off.
 
@@ -59,7 +59,7 @@ Every action on a panel also exists in the menu-bar panel and the menus, for key
 
 While a review or re-review waits on you on an open, non-draft pull request (a team request too, while Team review requested isn't Off), the panel shows again every 15, 30, 60 (default), 120 or 240 minutes, or never: "Still waiting on your review (requested 3 h ago)", "Still waiting on your re-review". Set it in **Settings → Notifications → Review Reminders → Remind me every**.
 
-Reminders stop when you review, the request is removed, the pull request is merged or closed, or you mute or snooze it.
+Reminders stop when you review, the request is removed, the pull request is merged or closed, or you mute or snooze it. A reminder comes right after PullPing checks GitHub (so it can be up to one check interval late, on data at most a minute or two old), and an open panel shows only the newest one. Since 0.7.2, a review panel left on screen closes by itself at the next check after you review.
 
 ## Remind Me, snooze, mute, hide, stop tracking
 
