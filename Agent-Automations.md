@@ -91,7 +91,7 @@ pullping session find --pr <url> --link     # prints up to 3 sessions and their 
 pullping session resume --pr <url>          # Resume Session from the shell, then stop
 ```
 
-`session resume` refuses a session whose transcript changed in the last 2 minutes (probably open in another terminal; `--force` starts it anyway; with Ghostex as Handle with Agent's app, one open there is focused instead and the prompt line typed in), the calling session itself, and a second hand-off on the same pull request within a minute.
+`session resume` refuses a session whose transcript changed in the last 2 minutes (probably open in another terminal; `--force` starts it anyway; with Ghostex as Handle with Agent's app, one open there is focused instead and the prompt line sent to it), the calling session itself, and a second hand-off on the same pull request within a minute.
 
 ## Repository folders
 
