@@ -138,7 +138,7 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 | `pullping setup guide\|prompt\|status` | The agent setup: the guide, the prompt to paste, what is set |
 | `pullping handler show\|set\|on\|off` | Handle with Agent; `handler run --pr <ref> --dry-run` prints what a click would start |
 | `pullping targets list\|add\|edit\|default\|rm` | Open With |
-| `pullping prompts list\|show\|set\|reset` | The task text of each scenario |
+| `pullping prompts list\|show\|set\|reset` | The task text of each scenario, and `resume` (the resume note) |
 | `pullping run <id> --pr <ref>` | Run Automation now; `--dry-run` only prints what it would start |
 | `pullping runs` | Recent Runs |
 | `pullping automations on\|off\|status` | The Run Automations switch |
@@ -154,6 +154,8 @@ A Claude Code skill with these recipes is in the repo at [`docs/claude-skill/pul
 What the agent is asked depends on the run's **scenario**, what the pull request needs from you: Review requested, Re-review, Changes requested, New comments or a mention, CI failed, Conflicts or behind base, Ready to merge, Assigned to me, New issue (`issueTriage`: read the issue, look for duplicates and the code it is about, say what kind it is, what is missing and the labels to add, then draft a reply; never comment, label, assign or close on GitHub), or Anything else. It comes from the notification's reason (the most important one when a panel holds several), else from where the pull request sits in Needs Me; `pullping run|session resume|handler run --scenario <id>` picks one.
 
 A prompt is a frame (the Handle with Agent prompt, or a rule's) with a `{task}` line, which becomes the scenario's task text. The built-in texts ask the agent to explain and propose, then wait for your OK: for a review, draft it and don't post it; for changes requested, explain each request, say whether it agrees, propose the fix and ask which to make; for CI failed, find the root cause and propose the smallest fix. **Settings → Automations → Prompts** shows each one (Built-in or Custom) with an editor, a placeholder list, Reset to Built-in and a preview of the whole prompt; `pullping prompts set <scenario> --file -` does the same. A prompt without `{task}` is used exactly as written, so a prompt you edited earlier behaves as it did until you add the line; a rule's editor has **Use the scenario's prompt** for it.
+
+The last row, **Resume note** (`pullping prompts set resume --text …`), is the sentence `{resume_note}` gives a resumed session, for example to tell it to keep a monitor it already started; a new session gets nothing. Reset to Built-in (`pullping prompts reset resume`) goes back to the default sentence.
 
 ## Background runs and drafts
 
@@ -180,7 +182,7 @@ Limits: 2 runs at once, 10 waiting, 20 a day (Settings), 10 minutes per run. `pu
 | `{title}`, `{author}`, `{actor}`, `{summary}`, `{branch}` | Written by others on GitHub: control characters removed and shortened; prompts only |
 | `{task}` | The scenario's task text, filled in first; prompts only |
 | `{scenario}`, `{scenario_label}` | `changesRequested`, `Changes requested`; prompts only |
-| `{resume_note}` | On a resume, one sentence telling the agent to start from what changed since its last turn; empty for a new session |
+| `{resume_note}` | On a resume, one sentence telling the agent to start from what changed since its last turn (or your Resume note); empty for a new session |
 | `{event_url}` | The comment or review that triggered the run (an `https` link on the pull request's host), else `{pr_url}`; prompts only |
 | `{reviewed_sha}` | The commit of your last review, or empty; prompts only |
 
