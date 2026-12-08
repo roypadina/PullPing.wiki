@@ -63,7 +63,13 @@ Everywhere a group of items is named (the icon, account segments, filters, sideb
 
 ### Right-click the menu-bar icon (or ⋯ in the panel)
 
-Both open the same menu: Open PullPing, Activity, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, Support on Ko-fi and Quit. Control-click works too.
+Both open the same menu: Open PullPing, Activity, Refresh Now, Mark All as Read, Dismiss All Notifications, Pause Notifications (1 hour, 3 hours, until tomorrow 9:00), Settings, About, PullPing Guide, What's New in PullPing (once a release has What's New pages), Support on Ko-fi and Quit. Control-click works too.
+
+## PullPing Guide and What's New
+
+**PullPing Guide** in the icon's right-click menu (also in the **Help** menu, **About** and **Settings → General**) opens a short paged tour: the menu-bar panel, accounts, Needs Me, notifications, the main window, Remind Me and Handle with Agent. It opens by itself once on a fresh install, after the Welcome window. **Skip**, **Esc** or the close button ends it on any page.
+
+After an update that brings new features, a short **What's New** window shows them once. A launch at login opens nothing; instead the icon's right-click menu marks **What's New in PullPing** as New until you open it. Turn this off with **Settings → General → Show What's New after updates**.
 
 ## The main window
 
@@ -150,6 +156,6 @@ For Shortcuts, Raycast or scripts:
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |
 | Automations | Copy Setup Prompt, Run Automations, Handle with Agent, Open With, Prompts, rules, repository folders, agent hooks, linked sessions, recent runs: [Agent automations](Agent-Automations) |
 | Shortcuts | Every keyboard shortcut (menu shortcuts and single keys), Single-key shortcuts on or off, Open Keyboard Settings… to change a menu shortcut: [Shortcuts](#shortcuts) |
-| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, About (About PullPing, Welcome Guide, Support on Ko-fi) |
+| General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, Guide (Show What's New after updates, PullPing Guide), About (About PullPing, Welcome Guide, Support on Ko-fi) |
 
 ![Settings → Repositories: Track Issues, Track Issues in My Repositories, Other Repositories, Excluded Repositories and the Muted Repositories list with Unmute buttons](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-repositories.png)
