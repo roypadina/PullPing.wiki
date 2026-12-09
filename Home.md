@@ -40,7 +40,7 @@ The first sync of an account is silent: PullPing learns what already exists and 
 | Issues too | Opened by you, assigned to you, or you commented or were mentioned, plus every open issue in your repositories (a **New issue** notification when someone opens one); an **Issue** chip on the row, **Completed** or **Not planned** once closed; **Settings → Repositories → Track Issues** turns them off |
 | Several accounts | Personal and work, each with its own token and label; one unified inbox or one inbox per account |
 | Menu-bar panel and main window | Sorted by whose turn it is: Needs Me, My Pull Requests (Your Turn, Waiting on Others, Drafts), Reviews (Needs Your Review, Team Requests, Reviewed), Issues, Watching, Closed; a status chip per row; search and a detail view in the main window |
-| Calm notification panels | Only when something needs you; Banner (hides itself) or Alert (stays) per reason, never takes keyboard focus, one panel per pull request or issue; everything else in Activity |
+| Calm notification panels | Only when something needs you; Banner (hides itself) or Alert (stays) per reason, never takes keyboard focus, one panel per pull request or issue, in three pop-up styles (Hairline, Capsule, Island) chosen per kind, and bursts grouped into one Digest card; everything else in Activity |
 | Review reminders | A nudge every 15 to 240 minutes while your review is requested |
 | Snooze, mute, hide | From the panel, the menu bar and the main window; mute a whole repository, new items too |
 | Repositories | Leave repositories out of the issues you watch; show one repository at a time in the window or the panel |

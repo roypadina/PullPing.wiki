@@ -42,9 +42,29 @@ Other settings on that tab: **Show Notifications** (the master switch: off means
 
 ## One panel per pull request
 
-The panel's title is the reason ("Review requested", "Re-review needed", "Changes requested", "CI failed", "Ready to merge", "Mentioned"…), not the kind of event. Several events on the same pull request merge into one panel ("Changes requested · 2 updates"). Up to four panels are shown; the rest collapse into "+N more". Clicking the panel's **Open** opens the pull request in your browser and marks it read.
+The panel's title is the reason ("Review requested", "Re-review needed", "Changes requested", "CI failed", "Ready to merge", "Mentioned"…), not the kind of event. Several events on the same pull request merge into one panel ("Changes requested · 2 updates"). When two or more are on screen together they share one [Digest](#digest) card; with grouping off, up to three panels stack and the rest collapse into "+N more". Clicking the panel's **Open** opens the pull request in your browser and marks it read.
 
 Every action on a panel also exists in the menu-bar panel and the menus, for keyboard and VoiceOver use. New notifications are announced to VoiceOver.
+
+## Pop-up styles
+
+Panels come in three styles, chosen per kind of notification in **Settings → Pop-ups**:
+
+| Style | Look | Default for |
+|---|---|---|
+| Hairline | A full card, always open | Review requests; changes requested, CI failed, conflicts; PullPing's own messages |
+| Capsule | A one-line pill that opens when you point at it | Mentions, assignments, new issues, reminders; ready to merge |
+| Island | A dark pill that opens when you point at it | New comments; other updates with a Run button; the "N more" summary |
+
+A Capsule or Island keeps its title on its one line; its pin keeps it open. Notifications with a Run button and PullPing's own messages open fully. **Preview** next to each row shows an example; **Restore Defaults** puts every style (and grouping) back. A change applies to the next notification. The state is always a symbol and a word, never colour alone; Increase Contrast, Reduce Transparency and Reduce Motion are honoured.
+
+![Settings: Pop-ups](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-popups.png)
+
+## Digest
+
+When two or more notifications are on screen together, they share one card: newest first, one row per pull request or issue with its state, repository, title and one button (**Open**, or the first **Run …** when an automation offers one). Past five rows the footer says "+N more in the window" beside **Open PullPing**. A single notification keeps its own style. A Digest with an Alert row or a Run button stays until you close it; otherwise it hides like a Banner, and pointing at it pauses that. Turn it off in **Settings → Pop-ups → Group bursts into a Digest** (on by default; **Preview** shows an example).
+
+![A Digest](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/notification-digest.png)
 
 ## Panel buttons
 
