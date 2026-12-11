@@ -66,7 +66,7 @@ GitHub gives each token 5,000 API points per hour; PullPing uses a small fractio
 
 ## What does PullPing send over the network, and where do tokens live?
 
-Only `api.github.com` (plus `github.com` for Sign in with GitHub and the daily update check, and `avatars.githubusercontent.com` for account pictures), plus your ntfy server if you set up phone notifications. Tokens live in your login keychain and are sent only to GitHub. No analytics, no telemetry, no crash reporting. Your pull request data stays in `~/Library/Application Support/PullPing`. See [Permissions](Permissions).
+Only `api.github.com` (plus `github.com` for Sign in with GitHub and the daily update check, and `avatars.githubusercontent.com` for account pictures), plus your ntfy server if you set up phone notifications, plus the feedback relay (release builds). Tokens live in your login keychain and are sent only to GitHub. Release builds also send one anonymous usage report a day (app and macOS version, which features are on, counts such as pop-ups shown; never repository names, titles, accounts or topics), which you can turn off in Settings → General → Usage Data, and the bug reports and feature requests you write, through a small relay on Cloudflare that stores them and forwards the usage data to TelemetryDeck; neither stores your IP address. No crash reporting. Your pull request data stays in `~/Library/Application Support/PullPing`. See [Permissions](Permissions).
 
 ## Can I go back to an older version?
 

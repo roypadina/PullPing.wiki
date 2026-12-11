@@ -2,6 +2,10 @@
 
 PullPing is built by one person, in the evenings, and shaped by what people ask for. Here is how to ask, and how to help.
 
+## From the app
+
+The quickest way: **Report a Bug…** or **Request a Feature…** in PullPing's right-click menu (and the panel's ⋯ menu). No GitHub account needed. Your report becomes a public GitHub issue, so leave out anything private; the form shows what is attached (app and macOS version, number of accounts, phone push on/off, agent rules on/off) and you can untick it. Now and then, after a pull request of yours is merged or approved, a small card asks too; "Don't Ask Again" stops it for good.
+
 ## Request a feature
 
 1. Search the [open requests](https://github.com/roypadina/PullPing/issues?q=is%3Aissue+is%3Aopen+label%3Aenhancement) first. If your idea is there, add a 👍 and a comment with your use case.

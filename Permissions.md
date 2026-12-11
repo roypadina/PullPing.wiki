@@ -24,4 +24,4 @@ Nothing, unless you turn on background runs and click **Post** in a draft window
 
 ## What PullPing contacts
 
-Only `api.github.com`, `github.com` (Sign in with GitHub and the daily update check, whose download comes from `release-assets.githubusercontent.com`) and `avatars.githubusercontent.com` (account pictures). Plus your ntfy server, once you set up phone notifications. No analytics, no telemetry, no crash reporting.
+Only `api.github.com`, `github.com` (Sign in with GitHub and the daily update check, whose download comes from `release-assets.githubusercontent.com`) and `avatars.githubusercontent.com` (account pictures). Plus your ntfy server, once you set up phone notifications. Release builds also send one anonymous usage report a day and the bug reports and feature requests you write, through a small relay I run on Cloudflare (see the README's Privacy section; turn the report off in Settings → General → Usage Data). No crash reporting.

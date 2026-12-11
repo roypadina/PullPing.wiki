@@ -47,7 +47,7 @@ The first sync of an account is silent: PullPing learns what already exists and 
 | Phone pushes | Optional, through [ntfy](https://ntfy.sh), chosen per kind of event |
 | Agent automations | Optional: start Claude Code or Codex in a terminal on a pull request event, from rules, agent hooks or the **Handle with Agent** button; asks first by default. See [Agent automations](Agent-Automations) |
 
-**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Only GitHub is contacted (`api.github.com`; `github.com` for Sign in with GitHub and the daily update check; `avatars.githubusercontent.com` for account pictures), plus your ntfy server if you set up phone notifications. No analytics.
+**Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Only GitHub is contacted (`api.github.com`; `github.com` for Sign in with GitHub and the daily update check; `avatars.githubusercontent.com` for account pictures), plus your ntfy server if you set up phone notifications and, in release builds, a small feedback relay (one anonymous usage report a day, which you can turn off, and the reports you send). No crash reporting.
 
 ## Support
 
