@@ -1,6 +1,8 @@
 # Notifications
 
-When something on a pull request or issue you are tracking **needs you**, PullPing shows a small panel at the top right of the screen your mouse is on. It never takes keyboard focus, so typing in another app is never interrupted. Everything else is listed in [Activity](Usage#activity) without a panel. Your own actions never notify you.
+When something on a pull request or issue you are tracking **needs you**, PullPing shows a small panel at the top right of the screen your mouse is on. It never takes keyboard focus, so typing in another app is never interrupted. Everything else is listed in [Activity](Usage#activity) without a panel. Your own actions never notify you, and with **Ignore bots** (`pullping settings set ignoreBots true`, since 0.11.0) neither do events by bots (GitHub Apps) or CI results: they go to Activity like your own.
+
+Each pop-up says who did what, where: the state line with who and how long ago, the title, the repository and number and the head branch (an issue: who opened it), then who said it where ("sam mentioned you in a review on src/sync/job.go") and what was said, as plain text with your @login highlighted; for a mention, the paragraph that names you. Types without text get a sentence: which checks failed, who approved and how many checks passed, what was pushed after your review, how long a review has waited. Point at a pop-up (or a group row) for a **detail card** on its left with the full title, branch, author, the quote at length and chips for age, CI and approvals; the pop-up itself never resizes.
 
 ![An Alert panel](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/notification-alert.png)
 
@@ -52,19 +54,19 @@ Panels come in three styles, chosen per kind of notification in **Settings → P
 
 | Style | Look | Default for |
 |---|---|---|
-| Hairline | A full card, always open | Review requests; changes requested, CI failed, conflicts; PullPing's own messages |
-| Capsule | A one-line pill that opens when you point at it | Mentions, assignments, new issues, reminders; ready to merge |
-| Island | A dark pill that opens when you point at it | New comments; other updates with a Run button |
+| Island | A dark card, always open | Every case (since 0.11.0) |
+| Hairline | A glass card, always open | A choice per case |
+| Capsule | A one-line pill that opens when you point at it | A choice per case |
 
-A Capsule or Island keeps its title on its one line; it opens in place without moving anything else, and its pin keeps it open. Notifications with a Run button and PullPing's own messages open fully. **Preview** next to each row shows an example; **Restore Defaults** puts every style (and Updates in a group) back. A preview sets a real notification aside until you close it. A change applies to the next notification. The state is always a symbol and a word, never colour alone; Increase Contrast, Reduce Transparency and Reduce Motion are honoured.
+A Capsule keeps its title on its one line; it opens in place without moving anything else, and its pin keeps it open. Notifications with a Run button and PullPing's own messages open fully. **Preview** next to each row shows an example; **Restore Defaults** puts every style (and Updates in a group) back. A preview sets a real notification aside until you close it. A change applies to the next notification. The state is always a symbol and a word, never colour alone; Increase Contrast, Reduce Transparency and Reduce Motion are honoured.
 
 ![Settings: Pop-ups](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-popups.png)
 
 ## Group
 
-When two or more notifications are on screen together, they share one card, and it never moves other windows: newest first, one row per pull request, issue or PullPing message with its state, repository, title and main button (**Open**, or the first **Run …** or agent button when there is one). Up to five rows show, fewer on a small screen; the footer says "+N more" beside **Open PullPing**. The card grows downward from a fixed top.
+When two or more notifications are on screen together, they share one card, and it never moves other windows: newest first, one row per pull request, issue or PullPing message; a closed row shows its state, title, repository and branch. Up to five rows show, fewer on a small screen; the footer says "+N more" beside **Open PullPing**. The card grows downward from a fixed top.
 
-Click a row (or its chevron) to open it in place: the latest line and the rest of its buttons (**Snooze…**, **Mute**, **Dismiss**) appear below, and the row that was open closes. Pointing never changes the card's size: while you point at it, new notifications and rows that go wait until the pointer leaves (at most 10 seconds). Changes requested, CI failures, conflicts, rows with a Run offer and PullPing's own messages start open; a click closes them too. **Settings → Pop-ups → Updates in a group** picks **Click to expand** (default) or **Always expanded** (every row open); **Preview** shows an example.
+Click a row (or its chevron) to open it in place: what was said (up to five lines) and its buttons (**Open**, or the first **Run …** or agent button when there is one, then **Snooze ⌄**, **Mute**, **Dismiss**) appear below, and the row that was open closes. Pointing never changes the card's size: while you point at it, new notifications and rows that go wait until the pointer leaves (at most 10 seconds). Changes requested, CI failures, conflicts, rows with a Run offer and PullPing's own messages start open; a click closes them too. **Settings → Pop-ups → Updates in a group** picks **Click to expand** (default) or **Always expanded** (every row open); **Preview** shows an example.
 
 A single notification keeps its own style. A group with an Alert row or a Run button stays until you close it; otherwise it hides like a Banner, and pointing at it pauses that.
 
@@ -75,9 +77,11 @@ A single notification keeps its own style. A group with an Alert row or a Run bu
 | Button | What it does |
 |---|---|
 | Open | Opens the pull request in your browser and marks it read |
-| Snooze… | Silences the pull request for 15 minutes, 1 hour, 3 hours or until tomorrow 9:00 |
+| Snooze ⌄ | Hides the pop-up now and shows the same pop-up again In 15 Minutes, In 1 Hour, In 3 Hours or Tomorrow at 9:00, marked "Snoozed … ago" (no second phone push); **When it changes** waits for the next update; **Mute this PR…** silences it |
 | Mute PR (Mute Issue on an issue) | Keeps it listed, silences its panels and reminders |
 | Close (✕) | Dismisses this panel only |
+
+Every button has a tooltip.
 
 ## Review reminders
 
@@ -90,7 +94,7 @@ Reminders stop when you review, the request is removed, the pull request is merg
 | Action | Effect |
 |---|---|
 | Remind Me | At the time you pick, the item is new and in Needs Me again, with an Alert panel titled **Reminder** ([Remind Me](Usage#remind-me)). |
-| Snooze Notifications | Silences its panels and reminders for a while (15 minutes, 1 hour, 3 hours, tomorrow 9:00). |
+| Snooze Notifications | Silences its panels and reminders for a while (15 minutes, 1 hour, 3 hours, tomorrow 9:00). The main window's and menus' Snooze; a pop-up's **Snooze ⌄** brings that pop-up back instead (above). |
 | Mute | Keeps the pull request listed (in its row with a Muted chip, and under **Muted & Hidden**), silences its panels and reminders, and leaves it out of the menu-bar count. |
 | Mute owner/name | The same for every pull request and issue of the repository, including ones tracked later (a new pull request or issue there arrives muted: Activity lists it as "Not shown: muted"); none starts an automation on its own. Unmute it from any of its rows or in **Settings → Repositories**; unmuting one item only notifies for that one again. **Edit → Undo** reverses Mute owner/name and Unmute owner/name. |
 | Hide | Removes it from every list and count (only under **Muted & Hidden**), but it still notifies you. |

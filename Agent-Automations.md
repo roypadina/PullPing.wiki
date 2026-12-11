@@ -22,7 +22,8 @@ The guide covers the agent and its wrapper command, where sessions open, your re
 **Settings → Automations → Add Rule…** A rule says:
 
 - **Events:** the kinds of event it reacts to (comment added, CI failed, review approved, …; `pullping kinds` lists them). **New issue** (`issueOpened`, since 0.7.0) fires when someone else opens an issue in a repository you watch (Settings → Repositories → Track Issues in My Repositories): for example `pullping rule add --name "Triage new issues" --on issueOpened --repos 'octo-org/*'`. It never fires on an issue you opened, so a **Mine** rule never matches it.
-- **Pull requests:** Any, Mine (pull requests and issues you opened) or Others; optionally only some repositories (`owner/name` or `owner/*`) and only events by some logins (**Only from**).
+- **Pull requests:** Any, Mine (pull requests and issues you opened) or Others; optionally only some repositories (`owner/name` or `owner/*`; `!owner/name` or `!owner/*` leaves those out, e.g. `--repos '!octo-org/*'` = every repository but octo-org's) and only events by some logins (**Only from**).
+- **My review** (since 0.11.0): run only while your own review of the pull request is in that state: Not reviewed (none, or dismissed; your own pull requests count as none), Changes requested, Approved or Commented; Any by default (`--my-review none|changes-requested|approved|commented|any`). Example: re-review only where you asked for changes, `--on newCommits --my-review changes-requested`.
 - **Mode:** Ask (default) or Run automatically. See [Ask or run](#ask-or-run).
 - **Agent:** Claude or Codex, with an optional **Command** that replaces `claude` or `codex` (a wrapper function, for example).
 - **Open in:** the terminal (see [Where it opens](#where-it-opens)).
@@ -73,6 +74,7 @@ pullping session set --pr <url> --session "$CLAUDE_CODE_SESSION_ID" --agent clau
 - Claude Code resumes a session only from the folder it was started in, so the link stores that folder, read from the session's transcript; `--cwd` overrides it. Codex resumes by id (`--agent codex --session <thread id>`).
 - A rule set to **The pull request's linked session** (`--session linked`) runs only on pull requests with a link.
 - Links show in **Settings → Automations → Linked Sessions** and the main window's detail (`pullping session list|show|rm`). They are dropped an hour after the pull request is merged or closed, a day after it stops being tracked, and 30 days after they were set.
+- **Clean up session links of finished pull requests** (Linked Sessions, on by default, after 14 days; since 0.11.0): once a day PullPing also drops the links of pull requests and issues it no longer tracks once they were merged or closed that long ago, looked up on GitHub; one it can't look up stays. Each removal goes to Activity. `pullping session prune [--older-than <days>] [--dry-run] [--json]` does it now.
 - If the session's folder is gone, Resume Session starts in `{worktree_dir}` and says so in Recent Runs (Claude Code 2.1.223 and later and Codex resume by id from any folder). A session whose transcript was deleted fails with "The session's transcript is gone", and the panel keeps **New Session**.
 
 ## Earlier sessions
@@ -134,7 +136,7 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 |---|---|
 | `pullping rule add\|edit\|show\|list\|enable\|disable\|rm` | Rules |
 | `pullping hook add\|edit\|show\|list\|enable\|disable\|rm` | Hooks on one pull request or issue |
-| `pullping session set\|show\|list\|rm\|find\|resume` | Linked and earlier sessions |
+| `pullping session set\|show\|list\|rm\|find\|resume\|prune` | Linked and earlier sessions; `prune` drops links of finished pull requests |
 | `pullping setup guide\|prompt\|status` | The agent setup: the guide, the prompt to paste, what is set |
 | `pullping handler show\|set\|on\|off` | Handle with Agent; `handler run --pr <ref> --dry-run` prints what a click would start |
 | `pullping targets list\|add\|edit\|default\|rm` | Open With |
@@ -144,8 +146,14 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 | `pullping automations on\|off\|status` | The Run Automations switch |
 | `pullping automations folders\|fallback\|repos` | Repository Folders and Overrides |
 | `pullping kinds`, `pullping launchers` | The event names and where it can open |
+| `pullping activity [--since <time>] [--pr <ref>]` | What PullPing saw and did: every event, notification and run |
+| `pullping analytics [--since <time>] [--json]` | What you do with pop-ups (shown, acted on, ignored, time to act) and how automations run; local only, no titles or text |
+| `pullping settings list\|get\|set\|reset\|path` | Every app setting by its stored key, values in JSON: `pullping settings set ignoreBots true`; `set <key> <json> --merge` adds entries to an object setting. A value PullPing would not keep is refused. `list` shortens the ntfy topic; `get ntfyTopic` prints it |
+| `pullping accounts list\|enable\|disable <login>` | The accounts PullPing polls (never their tokens) |
+| `pullping pr mute\|unmute\|hide\|unhide\|read <ref>`, `pr snooze <ref> 15m\|1h\|3h\|tomorrow` | A tracked pull request or issue, as its menu does |
+| `pullping repos mute\|unmute\|exclude\|include <owner/name>` | Mute Repository; leave a repository out of watched issues |
 
-Every reader and writer takes `--json` in the shape `automations.json` stores, so an agent can read an automation and write it back with flags. `pullping --help` and `pullping <command> --help` list every option (`--auto` starts without asking). It works while PullPing is not running: the app picks changes up within 30 seconds. Automations written from the command line are marked **CLI** in Settings, and the first time one is set to run automatically PullPing tells you.
+Every reader and writer takes `--json` in the shape `automations.json` stores, so an agent can read an automation and write it back with flags. `pullping --help` and `pullping <command> --help` list every option (`--auto` starts without asking). It works while PullPing is not running: the app picks changes up within 30 seconds, or when it next starts. Tokens and sign-in stay in Settings → Accounts. Automations written from the command line are marked **CLI** in Settings, and the first time one is set to run automatically PullPing tells you.
 
 A Claude Code skill with these recipes is in the repo at [`docs/claude-skill/pullping`](https://github.com/roypadina/PullPing/blob/main/docs/claude-skill/pullping/SKILL.md); link that folder into `~/.claude/skills/`.
 
