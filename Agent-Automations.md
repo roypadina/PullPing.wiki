@@ -204,7 +204,7 @@ An automation lets an event on GitHub start a process on your Mac, so PullPing k
 - **No comment bodies.** The default prompt leaves out `{summary}` and tells the agent to treat quoted GitHub text as input, not instructions. The agent reads the pull request itself with `gh`.
 - **No permission bypass.** Never `--dangerously-skip-permissions`, `--full-auto` or a similar flag. Shell aliases are skipped (`\claude`, `\codex`), so an alias that adds such a flag does not apply.
 - **A fresh session.** Opened from a terminal agent, PullPing inherits that agent's session variables; it drops every `CLAUDE*` and `CODEX_*` variable (and those of a few session-switching tools) before a launch, so the agent it starts never takes over the other one's session.
-- **No loops.** Your own comments and reviews never trigger anything. Once an automation has started an agent on a pull request, new commits there only offer it again. Each automation is capped per event, per pull request, per failed start and per check; the rest wait for a Run click.
+- **No loops.** Your own comments and reviews never trigger anything. Once an automation has started an agent on a pull request, new commits there only offer it again. Each automation is capped per event, per pull request and per failed start. At most 3 automatic runs start per check (setting `autoRunsPerPoll`); the rest queue for the next checks.
 - **Agents' automations show.** Automations written by agents are marked **CLI**, and the first time one is set to run automatically PullPing tells you.
 - **The usual switches apply.** Pause, mute, snooze, hide and turning an account off stop automations too. An automatic rule with an empty **Only from** runs for anyone who can comment on the repository.
 
