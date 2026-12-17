@@ -70,7 +70,7 @@ A linked session is the agent session that last touched a pull request or issue:
 pullping session set --pr <url> --session "$CLAUDE_CODE_SESSION_ID" --agent claude --quiet
 ```
 
-- `hook add --session <id>` links too, and every new Claude Code session PullPing starts on a pull request links itself (it starts with an id PullPing picks, `claude --session-id`). One link per pull request; the last writer wins.
+- `hook add --session <id>` links too, and every new Claude Code session PullPing starts on a pull request links itself (it starts with an id PullPing picks, `claude --session-id`). One link per pull request; the last writer wins. A Ghostex coordinator session can't link itself, with `session set` or `hook --session` (it would take the link from the thread doing the work); it can still link one of its threads. A link a coordinator already holds stays until a thread links itself or you run `pullping session rm --pr <url>`.
 - Claude Code resumes a session only from the folder it was started in, so the link stores that folder, read from the session's transcript; `--cwd` overrides it. Codex resumes by id (`--agent codex --session <thread id>`).
 - A rule set to **The pull request's linked session** (`--session linked`) runs only on pull requests with a link.
 - Links show in **Settings → Automations → Linked Sessions** and the main window's detail (`pullping session list|show|rm`). They are dropped an hour after the pull request is merged or closed, a day after it stops being tracked, and 30 days after they were set.
