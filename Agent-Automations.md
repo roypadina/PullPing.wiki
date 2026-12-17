@@ -27,7 +27,7 @@ The guide covers the agent and its wrapper command, where sessions open, your re
 - **Mode:** Ask (default) or Run automatically. See [Ask or run](#ask-or-run).
 - **Agent:** Claude or Codex, with an optional **Command** that replaces `claude` or `codex` (a wrapper function, for example).
 - **Open in:** the terminal (see [Where it opens](#where-it-opens)).
-- **Opens** (since 0.14.0): Open & Show, Open Without Showing, or the default from **Automatic runs** (`--focus show|keep|default`; see [Open & Show or Open Without Showing](#open--show-or-open-without-showing)).
+- **Opens** (since 0.14.0, rules that run automatically): Open & Show, Open Without Showing, or the default from **Automatic runs** (`--focus show|keep|default`; see [Open & Show or Open Without Showing](#open--show-or-open-without-showing)).
 - **Working directory:** default `{repo_dir}`, the repository's clone (see [Repository folders](#repository-folders)).
 - **Session:** a new session, or **The pull request's linked session** (see [Linked sessions](#linked-sessions)).
 - **Prompt:** text with [placeholders](#prompt-placeholders), and **Runs per pull request** (**Runs per issue** on a rule that only runs on issues; 3 by default, 1 to 10).
@@ -123,6 +123,8 @@ pullping session resume --pr <url>          # Resume Session from the shell, the
 
 **Resume in Ghostex.** When the session to resume is already open in Ghostex, a click (Resume Session, Run, or `pullping session resume`) focuses it with Open & Show (newer Ghostex shows a "switch to session" notice instead) rather than starting a second copy on the same transcript, and sends it `PullPing: there is new activity on this pull request. Read <prompt file>, recheck the pull request and act on it.` (a session in the middle of a turn queues it). The run is recorded as "Ghostex (focused running session)"; if PullPing could not send the line, the run is recorded as failed, does not count toward the run limit, and `session resume` exits 1. An automatic run never types into an open session: it turns into an ask with a **Go to Session** button, Activity says "session is running in Ghostex: asked instead; starts when that session is closed", and since 0.14.0 the run waits: it starts once, on the first check after that session is closed in Ghostex (within a day; a sleeping session still counts as open), and shows in Recent Runs and `pullping runs`. It is dropped if the rule no longer matches, or if the rule ran on that pull request in the meantime (for example from the ask's button). Terminal, iTerm2, Ghostty and custom commands can't find the window that holds a session, so a resume there always opens a new one.
 
+Only installed apps are offered (`pullping launchers`); an entry whose app is gone shows "(not installed)" and its runs fail with that message. The script runs in your interactive login shell, so your PATH, functions and profile apply.
+
 ### Open & Show or Open Without Showing
 
 Since 0.14.0 a session PullPing opens can come to the front (**Open & Show**) or open without bringing its app forward (**Open Without Showing**).
@@ -133,8 +135,6 @@ Since 0.14.0 a session PullPing opens can come to the front (**Open & Show**) or
 - `--focus show|keep` on `pullping run`, `session resume` and `handler run --dry-run` picks it for one run; `rule show`, `session show` and dry runs print it.
 
 Ghostex keeps the new session off-screen (a session already open there only gets the line above, without being focused). Terminal and iTerm2 open with `open -g` and Ghostty without `activate`: the app does not come forward, but if it is already the app in front, its new window takes the keyboard. A custom command opens as its line says, so it has no eye button.
-
-Only installed apps are offered (`pullping launchers`); an entry whose app is gone shows "(not installed)" and its runs fail with that message. The script runs in your interactive login shell, so your PATH, functions and profile apply.
 
 ## The `pullping` command
 
@@ -156,6 +156,7 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 | `pullping run <id> --pr <ref>` | Run Automation now; `--dry-run` only prints what it would start |
 | `pullping runs` | Recent Runs |
 | `pullping automations on\|off\|status` | The Run Automations switch |
+| `pullping automations focus show\|keep` | Automatic runs: Open & Show or Open Without Showing |
 | `pullping automations folders\|fallback\|repos` | Repository Folders and Overrides |
 | `pullping kinds`, `pullping launchers` | The event names and where it can open |
 | `pullping activity [--since <time>] [--pr <ref>]` | What PullPing saw and did: every event, notification and run |
