@@ -90,7 +90,7 @@ Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing agai
 
 - every event on a tracked pull request or issue, with chips for what PullPing did: **Notified** (a panel showed), **Phone**, and, for an event that needed you but stayed quiet, why (muted, snoozed, paused or notifications off),
 - review reminders,
-- every automation run and Handle with Agent launch (**Ran …** or **Failed: …**, with the error; **Asked: …** when an automatic run found its session open in Ghostex and asked instead).
+- every automation run and Handle with Agent launch (**Ran …** or **Failed: …**, with the error; **Asked: …** when an automatic run found its session open in Ghostex and asked instead; since 0.14.0 that run starts once the session is closed).
 
 The filter button in the toolbar (filled while a filter is on) narrows it: **All**, **Needs Me** (events that asked something of you), **My PRs**, **Reviews**, **Runs**. Entries since your last visit are under **New**; leaving Activity (another row, or another window) marks them seen. Right-click a row for **Open in Browser** or **Copy Link**.
 
