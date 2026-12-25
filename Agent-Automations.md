@@ -55,7 +55,7 @@ An automation asks by default: the notification gets a **Run …** button and st
 
 ![Notifications with agent buttons](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/notification-agent.png)
 
-Turn it on in **Settings → Automations → Handle with Agent** (or `pullping handler on`). The notifications you pick, and the pull request's menu, get a **Handle with Agent** button: one click starts your agent on that pull request or issue with a prompt you can edit (by default: read it with `gh`, then the task of its scenario, see [Prompts](#prompts); a new session links itself to the pull request and ends once nothing waits on you). Once a run starts (a click, or a rule on its own), the pop-up stops asking: its buttons give way to a status line ("Starting…", then "Agent running · … in Ghostex") and it goes about 5 seconds later. A run that can't start shows its error there instead and stays until you close it; in a group, only that pull request's row changes.
+Turn it on in **Settings → Automations → Handle with Agent** (or `pullping handler on`). The notifications you pick, and the pull request's menu, get a **Handle with Agent** button: one click starts your agent on that pull request or issue with a prompt you can edit (by default: read it with `gh`, then the task of its scenario, see [Prompts](#prompts); a new session links itself to the pull request and, when a round ends, does what the `sessionLife` prompt text says). Once a run starts (a click, or a rule on its own), the pop-up stops asking: its buttons give way to a status line ("Starting…", then "Agent running · … in Ghostex") and it goes about 5 seconds later. A run that can't start shows its error there instead and stays until you close it; in a group, only that pull request's row changes.
 
 - **Which notifications:** **Edit…** picks the kinds of event (`pullping handler set --on <kind,…|all>`). By default all but CI passed, new commits, merged, closed, draft, title and label changes; a handler still on the old default list gains **New issue** with 0.7.0. Since 0.7.0 only events that need you show a notification at all (see [Notifications](Notifications#what-notifies-and-what-is-activity-only)), so the button appears on those; the pull request's menu always has it.
 - **Same choices as a rule:** agent, optional command and the working directory (`{repo_dir}`). It opens with the default under [Open With](#open-with).
@@ -78,6 +78,32 @@ pullping session set --pr <url> --session "$CLAUDE_CODE_SESSION_ID" --agent clau
 - **Clean up session links of finished pull requests** (Linked Sessions, on by default, after 14 days; since 0.11.0): once a day PullPing also drops the links of pull requests and issues it no longer tracks once they were merged or closed that long ago, looked up on GitHub; one it can't look up stays. Each removal goes to Activity. `pullping session prune [--older-than <days>] [--dry-run] [--json]` does it now.
 - If the session's folder is gone, Resume Session starts in `{worktree_dir}` and says so in Recent Runs (Claude Code 2.1.223 and later and Codex resume by id from any folder). A session whose transcript was deleted fails with "The session's transcript is gone", and the panel keeps **New Session**.
 
+## Live connection
+
+A session that handles a pull request keeps a connection to PullPing, so a new review, comment or failed check reaches it while it is open. A plugin for Claude Code that ships inside the app does this: Claude Code starts its listener at every session start and resume, and the agent does nothing. PullPing installs it only when you ask:
+
+```bash
+pullping setup install --claude     # or Settings → Automations → Live connection; --print only shows the commands
+pullping live status                # inside a session: connected or not, linked pull requests, waiting events
+pullping live test                  # sends a test event to this session
+pullping setup uninstall --claude
+```
+
+Run `setup install` again after an app update, then restart the sessions that were open. It needs Claude Code 2.1.105 or later; headless runs (`claude -p`) start no listener.
+
+| The linked session | What happens to an event |
+|---|---|
+| Open and connected | It gets one line at once, also while working, and reads the instructions with `pullping live show <event id>`. Nothing is typed into its terminal. |
+| A question or permission prompt is open | It reads the event right after you answer. |
+| Not running | Resumed in the rule's Open With app, with the event in the prompt. |
+| Open without a connection | Never resumed (two copies of one conversation overwrite each other). The event waits and goes through when the session connects or closes. |
+
+When an event can't get through, a notice names the session, its folder and id, says why, and offers what fits: **Retry**, **Show Session** or **Resume Session**, **Copy Resume Command**, **Handle with Another Session** (a new session gets the same prompt and is told it replaces one that could not be reached) and **Dismiss**. `pullping live retry --pr <url>` is Retry from the shell. After 24 hours PullPing stops trying and says so.
+
+**Other agents.** Claude Code without the plugin is resumed when closed, but not reached while open unless the agent runs `pullping live listen --once` in the background itself. Codex gets linking, resume and the notices, but no push into an open session, and PullPing can't tell whether an idle Codex session is still open (it counts it as open while its transcript changed in the last 2 minutes).
+
+The connection is small files in `~/Library/Application Support/PullPing/live/`, readable only by you (session names, folders, waiting events). Nothing of it leaves your Mac.
+
 ## Earlier sessions
 
 When a pull request has no linked session, PullPing can look for the local session that worked on it. Turn on **Look for earlier sessions** under Handle with Agent (`pullping handler set --find-sessions on`; off by default, since it reads your agent history).
@@ -94,7 +120,7 @@ pullping session find --pr <url> --link     # prints up to 3 sessions and their 
 pullping session resume --pr <url>          # Resume Session from the shell, then stop
 ```
 
-`session resume` refuses a session whose transcript changed in the last 2 minutes (probably open in another terminal; `--force` starts it anyway; with Ghostex as Handle with Agent's app, one open there gets the prompt line instead, and is focused with Open & Show), the calling session itself, and a second hand-off on the same pull request within a minute.
+`session resume` reaches the session the way a run does (see [Live connection](#live-connection)): it hands the event to an open session, resumes a closed one, or says why it can do neither. It refuses the calling session itself and a second hand-off on the same pull request within a minute.
 
 ## Repository folders
 
@@ -110,7 +136,7 @@ pullping session resume --pr <url>          # Resume Session from the shell, the
 
 ## Open With
 
-**Settings → Automations → Open With** (`pullping targets list|add|edit|default|rm`) holds up to 5 places where agent sessions open. The first is the default: the notification buttons, `pullping session resume` and every rule without its own choice (`--target <id>`) use it. Drag a row, or right-click it (Move Up, Move Down, Make Default), to change the order. A Ghostex entry has **Focus the session if it is already running** (on by default). Removing an entry that rules use asks first; those rules then use the default, and a run whose entry is gone says so in Recent Runs. `--launcher <app>` on `pullping rule|hook|handler` still works: it picks (or adds) the matching entry.
+**Settings → Automations → Open With** (`pullping targets list|add|edit|default|rm`) holds up to 5 places where agent sessions open. The first is the default: the notification buttons, `pullping session resume` and every rule without its own choice (`--target <id>`) use it. Drag a row, or right-click it (Move Up, Move Down, Make Default), to change the order. Removing an entry that rules use asks first; those rules then use the default, and a run whose entry is gone says so in Recent Runs. `--launcher <app>` on `pullping rule|hook|handler` still works: it picks (or adds) the matching entry.
 
 ## Where it opens
 
@@ -121,7 +147,7 @@ pullping session resume --pr <url>          # Resume Session from the shell, the
 | Ghostex | `ghostex create-session --start`, in the Ghostex project that holds the folder (else the first one); with Open & Show the new session comes to the front, with Open Without Showing it stays off-screen |
 | Custom command | Your launch line with `{script}`, `{cwd}`, `{title}`, `{prompt_file}` and `{agent_command}`, for any other terminal (WezTerm, kitty, Alacritty, cmux, …) |
 
-**Resume in Ghostex.** When the session to resume is already open in Ghostex, a click (Resume Session, Run, or `pullping session resume`) focuses it with Open & Show (newer Ghostex shows a "switch to session" notice instead) rather than starting a second copy on the same transcript, and sends it `PullPing: there is new activity on this pull request. Read <prompt file>, recheck the pull request and act on it.` (a session in the middle of a turn queues it). The run is recorded as "Ghostex (focused running session)"; if PullPing could not send the line, the run is recorded as failed, does not count toward the run limit, and `session resume` exits 1. An automatic run never types into an open session: it turns into an ask with a **Go to Session** button, Activity says "session is running in Ghostex: asked instead; starts when that session is closed", and since 0.14.0 the run waits: it starts once, on the first check after that session is closed in Ghostex (within a day; a sleeping session still counts as open), and shows in Recent Runs and `pullping runs`. It is dropped if the rule no longer matches, or if the rule ran on that pull request in the meantime (for example from the ask's button). Since 0.14.1, when Ghostex does not answer whether the session is open, PullPing asks it once more and then starts no second copy: a click fails with "Ghostex did not answer when asked if this session is already open", and an automatic run asks you (without **Go to Session**) and waits until Ghostex says the session is closed. Terminal, iTerm2, Ghostty and custom commands can't find the window that holds a session, so a resume there always opens a new one.
+A session that is already open is never started a second time, whatever the app; it gets events over the [live connection](#live-connection).
 
 Only installed apps are offered (`pullping launchers`); an entry whose app is gone shows "(not installed)" and its runs fail with that message. The script runs in your interactive login shell, so your PATH, functions and profile apply.
 
@@ -134,7 +160,7 @@ Since 0.14.0 a session PullPing opens can come to the front (**Open & Show**) or
 - **A rule** (**Opens**, `rule add|edit --focus show|keep|default`), **an agent hook** (`hook add --focus …`) or **a linked session** (`session set --focus …`, or its menu under Linked Sessions) can choose its own. When a run resumes a linked session, the session's choice wins.
 - `--focus show|keep` on `pullping run`, `session resume` and `handler run --dry-run` picks it for one run; `rule show`, `session show` and dry runs print it.
 
-Ghostex keeps the new session off-screen (a session already open there only gets the line above, without being focused). Terminal and iTerm2 open with `open -g` and Ghostty without `activate`: the app does not come forward, but if it is already the app in front, its new window takes the keyboard. A custom command opens as its line says, so it has no eye button.
+Ghostex keeps the new session off-screen. Terminal and iTerm2 open with `open -g` and Ghostty without `activate`: the app does not come forward, but if it is already the app in front, its new window takes the keyboard. A custom command opens as its line says, so it has no eye button.
 
 ## The `pullping` command
 
@@ -149,7 +175,8 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 | `pullping rule add\|edit\|show\|list\|enable\|disable\|rm` | Rules |
 | `pullping hook add\|edit\|show\|list\|enable\|disable\|rm` | Hooks on one pull request or issue |
 | `pullping session set\|show\|list\|rm\|find\|resume\|prune` | Linked and earlier sessions; `prune` drops links of finished pull requests |
-| `pullping setup guide\|prompt\|status` | The agent setup: the guide, the prompt to paste, what is set |
+| `pullping setup guide\|prompt\|status\|install\|uninstall` | The agent setup: the guide, the prompt to paste, what is set, the Claude Code plugin |
+| `pullping live status\|show\|retry\|test` | The [live connection](#live-connection): its state, a delivered event, try a waiting one again, a test event |
 | `pullping handler show\|set\|on\|off` | Handle with Agent; `handler run --pr <ref> --dry-run` prints what a click would start |
 | `pullping targets list\|add\|edit\|default\|rm` | Open With |
 | `pullping prompts list\|show\|set\|reset` | The task text of each scenario, and `resume` (the resume note) |
@@ -168,7 +195,7 @@ ln -s /Applications/PullPing.app/Contents/MacOS/PullPing /usr/local/bin/pullping
 
 Every reader and writer takes `--json` in the shape `automations.json` stores, so an agent can read an automation and write it back with flags. `pullping --help` and `pullping <command> --help` list every option (`--auto` starts without asking). It works while PullPing is not running: the app picks changes up within 30 seconds, or when it next starts. Tokens and sign-in stay in Settings → Accounts. Automations written from the command line are marked **CLI** in Settings, and the first time one is set to run automatically PullPing tells you.
 
-A Claude Code skill with these recipes is in the repo at [`docs/claude-skill/pullping`](https://github.com/roypadina/PullPing/blob/main/docs/claude-skill/pullping/SKILL.md); link that folder into `~/.claude/skills/`.
+The [Live connection](#live-connection) plugin also brings a skill with these recipes ([`plugin/pullping/skills/pullping`](https://github.com/roypadina/PullPing/blob/main/plugin/pullping/skills/pullping/SKILL.md)).
 
 ## Prompts
 
@@ -176,7 +203,7 @@ What the agent is asked depends on the run's **scenario**, what the pull request
 
 A prompt is a frame (the Handle with Agent prompt, or a rule's) with a `{task}` line, which becomes the scenario's task text. The built-in texts ask the agent to explain and propose, then wait for your OK: for a review, draft it and don't post it; for changes requested, explain each request, say whether it agrees, propose the fix and ask which to make; for CI failed, find the root cause and propose the smallest fix. **Settings → Automations → Prompts** shows each one (Built-in or Custom) with an editor, a placeholder list, Reset to Built-in and a preview of the whole prompt; `pullping prompts set <scenario> --file -` does the same. A prompt without `{task}` is used exactly as written, so a prompt you edited earlier behaves as it did until you add the line; a rule's editor has **Use the scenario's prompt** for it.
 
-The last row, **Resume note** (`pullping prompts set resume --text …`), is the sentence `{resume_note}` gives a resumed session, for example to tell it to keep a monitor it already started; a new session gets nothing. Reset to Built-in (`pullping prompts reset resume`) goes back to the default sentence.
+Three more rows are notes that go into other prompts: **Resume note** (`pullping prompts set resume --text …`), the sentence `{resume_note}` gives the linked session (a new session gets nothing); `sessionLife`, what `{session_life_note}` says the agent does when a round ends; and `takeOver`, what a new session started with **Handle with Another Session** is told first. `pullping prompts reset <name>` goes back to the built-in text.
 
 ## Background runs and drafts
 
@@ -203,11 +230,13 @@ Limits: 2 runs at once, 10 waiting, 20 a day (Settings), 10 minutes per run. `pu
 | `{title}`, `{author}`, `{actor}`, `{summary}`, `{branch}` | Written by others on GitHub: control characters removed and shortened; prompts only |
 | `{task}` | The scenario's task text, filled in first; prompts only |
 | `{scenario}`, `{scenario_label}` | `changesRequested`, `Changes requested`; prompts only |
-| `{resume_note}` | On a resume, one sentence telling the agent to start from what changed since its last turn (or your Resume note); empty for a new session |
+| `{resume_note}` | For the linked session, one sentence telling the agent to start from what changed since its last turn (or your Resume note); empty for a new session |
+| `{session_life_note}` | What to do when a round ends (the `sessionLife` text) |
+| `{lost_session_name}`, `{lost_session_id}`, `{lost_agent}`, `{lost_session_dir}`, `{lost_reason}`, `{lost_transcript}` | Only on Handle with Another Session: the session that could not be reached, why, and its transcript file |
 | `{event_url}` | The comment or review that triggered the run (an `https` link on the pull request's host), else `{pr_url}`; prompts only |
 | `{reviewed_sha}` | The commit of your last review, or empty; prompts only |
 
-The working directory takes the same placeholders except the five written by others and the six prompt-only ones, and `~`.
+The working directory takes the same placeholders except the five written by others and the prompt-only ones, and `~`.
 
 ## Safety
 

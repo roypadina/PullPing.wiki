@@ -61,3 +61,10 @@ PullPing has to be in `/Applications`. If macOS asks for approval, click **Allow
 ## Still stuck
 
 Open a [bug report](https://github.com/roypadina/PullPing/issues/new?template=bug_report.yml). Please do not paste tokens, and use generic names for private repositories.
+
+## The agent session did not get an event
+
+1. In the session, run `pullping live status`. "open, no live connection" means the plugin is not loaded there or its listener stopped: `pullping setup install --claude`, then restart the session (or ask the agent to start `pullping live listen` again).
+2. `pullping live test` checks the whole path for that session.
+3. A session with a question or a permission prompt open reads the event after you answer.
+4. **Activity** says whether each event was sent, read, resumed or is waiting. See [Live connection](Agent-Automations#live-connection).
