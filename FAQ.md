@@ -102,4 +102,4 @@ I build small Mac tools to fix annoyances in my own day, then share them free an
 
 ## Does a new review reach the agent session that is already open?
 
-With the Claude Code plugin, yes: `pullping setup install --claude`, then restart the session. Without it, or with another agent, the event waits until the session closes, and a notice says so. PullPing never starts a second copy of an open session. See [Live connection](Agent-Automations#live-connection).
+With the Claude Code plugin, yes: `pullping setup install --claude`; an open session usually connects within a minute. Without it, or with another agent, the event waits until the session closes, and a notice says so. PullPing never starts a second copy of an open session. See [Live connection](Agent-Automations#live-connection).
