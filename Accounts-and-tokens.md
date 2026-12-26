@@ -21,13 +21,23 @@ Create it at GitHub → Settings → Developer settings → Personal access toke
 
 Organizations with SAML single sign-on: open the token in GitHub and click **Configure SSO**, then authorize each organization. Until you do, the account shows "Needs SSO".
 
-If a classic token lacks both `repo` and `public_repo`, PullPing still adds the account and shows "Missing repo scope" next to it.
+If a classic token lacks both `repo` and `public_repo`, PullPing still adds the account and shows "Missing repo scope" next to it. Fine-grained and GitHub App tokens (`ghu_`, `ghs_`) have permissions instead of scopes, so they never show it; see "Missing permission" [below](#account-status).
 
 ## Fine-grained token
 
 - **Resource owner:** your user, or the organization (one token per organization).
 - **Repository access:** All repositories, or select the ones you want.
-- **Permissions:** Pull requests: Read, Issues: Read, Commit statuses: Read, Checks: Read. Metadata: Read is implied. Posting a draft review ([Background runs and drafts](Agent-Automations#background-runs-and-drafts)) needs Pull requests: Read and write, posting a triage reply on an issue Issues: Read and write; a classic token with `repo` already covers both. Reading issues in your repositories needs nothing new.
+- **Permissions** (Metadata: Read is implied):
+
+| Permission | What it is for |
+|---|---|
+| Pull requests: Read | Pull requests and their reviews |
+| Issues: Read | Issues, also the ones in your repositories |
+| Contents: Read | Commits on private repositories |
+| Commit statuses: Read, Checks: Read | CI status |
+| Discussions: Read | Only if you turn on [discussions](Usage#discussions) |
+
+Posting a draft ([Background runs and drafts](Agent-Automations#background-runs-and-drafts)) needs **Read and write**: on Pull requests for a review, on Issues for a reply on an issue, on Discussions for a reply in a discussion. A classic token with `repo` already covers all of this.
 
 Organizations may require an admin to approve fine-grained tokens; until approved, the token sees only public data. CI status may be incomplete with fine-grained tokens (GitHub lists the Checks API as a gap), so use a classic token when CI matters.
 
@@ -44,6 +54,9 @@ The token GitHub issues this way expires after 8 hours. Since 0.5.0 PullPing kee
 | Connected | Working |
 | Token rejected | GitHub says the token is invalid, expired or revoked. Remove the account and add a new token. |
 | Missing repo scope | Classic token without `repo` or `public_repo`. Edit the token's scopes on GitHub. |
+| Missing permission | GitHub refused part of a check because a fine-grained or GitHub App token lacks a permission. PullPing shows the rest. Compare the token's permissions on GitHub with the [list above](#fine-grained-token). |
+| Missing Contents permission | The same, for commits on private repositories. Add Contents: Read. |
+| Missing Discussions permission | The same, for discussions; everything else keeps working. Add Discussions: Read, or turn off Track discussions. |
 | Needs SSO | Authorize the token for the organization on GitHub (Configure SSO). |
 | Rate limited until … | The token used its hourly budget; PullPing waits until the limit resets. |
 | Offline | No network or GitHub unreachable; the last known data stays visible. |

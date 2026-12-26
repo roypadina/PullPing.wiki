@@ -13,10 +13,10 @@ brew install --cask roypadina/tap/pullping
 ## Pages
 
 - **[Installation](Installation)**: Homebrew, release zip, first launch (not notarized), upgrade, uninstall.
-- **[Usage](Usage)**: what is tracked (issues too), the menu-bar panel, the main window, filters, row actions, shortcuts, `pullping://` links.
+- **[Usage](Usage)**: what is tracked (issues and discussions too), the menu-bar panel, the main window, filters, row actions, shortcuts, `pullping://` links.
 - **[Accounts and tokens](Accounts-and-tokens)**: classic and fine-grained tokens, SSO, several accounts, rate limits.
-- **[Notifications](Notifications)**: Banner and Alert panels, review reminders, snooze, mute, hide, pause, phone pushes through ntfy.
-- **[Agent automations](Agent-Automations)**: start Claude Code or Codex on a pull request event: rules, agent hooks, Handle with Agent, linked sessions, the `pullping` command.
+- **[Notifications](Notifications)**: Banner and Alert panels, updates, review reminders, snooze, mute, hide, pause, phone pushes through ntfy.
+- **[Agent automations](Agent-Automations)**: start Claude Code or Codex on a pull request event: rules, agent hooks, Handle with Agent, linked sessions, the live connection and its Claude Code plugin, the `pullping` command.
 - **[Permissions](Permissions)**: none, and what that means for tokens and login.
 - **[Troubleshooting](Troubleshooting)**: icon missing, nothing shows up, token problems, late or missing notifications.
 - **[FAQ](FAQ)**: what is tracked, issues, polling, Focus, GitHub Enterprise, privacy, going back a version.
@@ -38,14 +38,17 @@ The first sync of an account is silent: PullPing learns what already exists and 
 |---|---|
 | Every pull request you are in | Opened by you, assigned to you, your review requested (directly or through a team), or you commented, reviewed or were mentioned |
 | Issues too | Opened by you, assigned to you, or you commented or were mentioned, plus every open issue in your repositories (a **New issue** notification when someone opens one); an **Issue** chip on the row, **Completed** or **Not planned** once closed; **Settings → Repositories → Track Issues** turns them off |
+| Discussions | Optional: GitHub Discussions in the repositories you watch, in a list of their own |
 | Several accounts | Personal and work, each with its own token and label; one unified inbox or one inbox per account |
-| Menu-bar panel and main window | Sorted by whose turn it is: Needs Me, My Pull Requests (Your Turn, Waiting on Others, Drafts), Reviews (Needs Your Review, Team Requests, Reviewed), Issues, Watching, Closed; a status chip per row; search and a detail view in the main window |
-| Calm notification panels | Only when something needs you; Banner (hides itself) or Alert (stays) per reason, never takes keyboard focus, one panel per pull request or issue, as an Island card that says who did what and where (repository, branch, what was said; Hairline or Capsule per kind if you like), Snooze ⌄ brings a pop-up back later, and two or more at once grouped into one card (click a row to open it); everything else in Activity |
-| Review reminders | A nudge every 15 to 240 minutes while your review is requested |
+| Menu-bar panel and main window | Sorted by whose turn it is: Needs Me, My Pull Requests (Your Turn, Waiting on Others, Drafts), Reviews (Needs Your Review, Team Requests, Reviewed), Issues, Discussions, Watching, Closed. The panel opens with one sentence ("10 of 20 need you"), and a colour on each item says whose turn it is; search and a detail view in the main window |
+| Waiting for My Reply | Open issues and discussions in repositories you own where someone else wrote last |
+| Calm notification panels | When something needs you, plus a banner for updates such as someone merging your pull request; Banner (hides itself) or Alert (stays) per reason, never takes keyboard focus, one panel per pull request or issue, as an Island card that says who did what and where (repository, branch, what was said; Hairline or Capsule per kind if you like), Snooze ⌄ brings a pop-up back later, and two or more at once grouped into one card (click a row to open it); everything else in Activity |
+| Review reminders | A nudge every 15 to 240 minutes while your review is requested, none while it is the author's turn |
 | Snooze, mute, hide | From the panel, the menu bar and the main window; mute a whole repository, new items too |
 | Repositories | Leave repositories out of the issues you watch; show one repository at a time in the window or the panel |
 | Phone pushes | Optional, through [ntfy](https://ntfy.sh), chosen per kind of event |
-| Agent automations | Optional: start Claude Code or Codex in a terminal on a pull request event, from rules, agent hooks or the **Handle with Agent** button; asks first by default. See [Agent automations](Agent-Automations) |
+| Agent automations | Optional: start Claude Code or Codex in a terminal on a pull request event, from rules, agent hooks or the **Handle with Agent** button; asks first by default. With the Claude Code plugin, new events reach a session that is already open. See [Agent automations](Agent-Automations) |
+| Command line | Every setting has a command, with export and import: [`pullping settings`](Agent-Automations#every-setting-from-the-command-line) |
 
 **Requirements:** macOS 14 Sonoma or later · Apple Silicon and Intel (universal binary). Only GitHub is contacted (`api.github.com`; `github.com` for Sign in with GitHub and the daily update check; `avatars.githubusercontent.com` for account pictures), plus your ntfy server if you set up phone notifications and, in release builds, a small feedback relay (one anonymous usage report a day, which you can turn off, and the reports you send). No crash reporting.
 

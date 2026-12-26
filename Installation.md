@@ -43,9 +43,13 @@ brew upgrade --cask pullping
 
 Your accounts, tokens and choices are kept.
 
-Upgrade only: once 0.4.0 or later has run, an older version cannot read its data. Going back from 0.4.0 to 0.3.0 moves the state aside (`state.broken.json`) and resets settings; see the [FAQ](FAQ#can-i-go-back-to-an-older-version).
+If you use the Claude Code plugin, run `pullping setup install --claude` after each update, so it matches the app ([Live connection](Agent-Automations#live-connection)).
+
+Upgrade only: an older version often cannot read what a newer one saved. Going back from 0.15.0 to 0.14.x resets the settings, and going back from 0.4.0 to 0.3.0 also moves the state aside (`state.broken.json`); see the [FAQ](FAQ#can-i-go-back-to-an-older-version).
 
 ## Uninstall
+
+If you installed the Claude Code plugin, run `pullping setup uninstall --claude` first.
 
 1. Remove your accounts in **Settings → Accounts → Remove…** (this deletes each token from the keychain), then quit PullPing.
 2. Homebrew: `brew uninstall --cask pullping`. Otherwise delete `/Applications/PullPing.app`.

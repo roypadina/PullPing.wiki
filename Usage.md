@@ -18,16 +18,36 @@ Since 0.7.0, PullPing also tracks every open issue in the repositories your acco
 
 **Excluded Repositories** (`owner/name`, at most 20) leaves repositories out of Track Issues in My Repositories and Other Repositories: their issues you are not part of leave the lists on the next check, and new ones there don't notify; ones you opened, are assigned to or are mentioned in stay. To watch only some of your own repositories, exclude the rest, or turn Track Issues in My Repositories off and list the ones you want under Other Repositories. Removing a repository from the list brings its open issues back quietly; only issues opened after that notify.
 
+### Discussions
+
+Since 0.15.0, PullPing can follow GitHub Discussions. Turn on **Settings → Notifications → Track discussions in watched repositories** (off by default). It follows the open discussions in the same repositories as the watched issues ([above](#issues)), also when Track Issues is off. They get a **Discussions** row: Started by Me, Taking Part, In Watched Repositories.
+
+- A new discussion by a person is an [update](Notifications#updates), a banner by default. Comments and replies notify where you started the discussion or wrote in it, mentions always. The rest shows as a dot and in Activity.
+- What was open before you turned it on is listed quietly, marked read. Turning it off removes the list.
+- A fine-grained token needs Discussions: Read ([Accounts and tokens](Accounts-and-tokens#fine-grained-token)).
+- PullPing reads the last 20 comments of a discussion and the last 10 replies to each. A reply under an older comment is not an event of its own; the discussion still shows as updated.
+- GitHub doesn't say who closed or reopened a discussion. Where it could have been you, PullPing stays quiet.
+- With more than 500 open discussions in the watched repositories, PullPing starts with the 500 last updated.
+
 ## The menu-bar panel
 
 ![Status panel](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/status-panel.png)
 
-Click the menu-bar icon. It opens on **Needs Me**: what waits on you, in **To Review** (reviews and re-reviews asked of you or your team), **Your Pull Requests** (to fix or to merge, or with new comments) and **Mentions, Assigned & Reminders**. Below them, collapsed, **Waiting on Others** (your pull requests waiting on reviewers, CI or auto-merge) and **Reviewed** (pull requests you reviewed). Each row shows the repository and number, the account it belongs to, the title, a status chip that says whose turn it is ("Re-review · 2 pushes since your review", "Changes requested by @carol", "Approved · Ready to merge"), CI status (on issues: **Issue**, then **Completed** or **Not planned** once closed), the latest activity and an unread dot.
+Click the menu-bar icon. It opens on **Needs Me**: what waits on you, in **To Review** (reviews and re-reviews asked of you or your team), **Your Pull Requests** (to fix or to merge, or with new comments) and **Mentions, Assigned & Reminders**. Then issues and discussions, when there are any: **Issues in My Repositories** and [**Waiting for My Reply**](#waiting-for-my-reply). What waits on others (your pull requests waiting on reviewers, CI or auto-merge) and what you reviewed come last. In a long list each folds into one line; click it to open or close it.
+
+Since 0.15.0 the panel has a new look, light and dark:
+
+- **At the top**, one sentence says how things are ("10 of 20 need you"), and a ring shows how much of your list needs you. A quiet line says how old the list is, or that you are offline; click it to refresh. All of it shrinks as you scroll.
+- **The first item** says what to do next, with an **Open** button.
+- **Each item has a coloured circle.** Its colour says whose turn it is: red, something to fix; yellow, your turn; green, ready to merge; blue, someone else's turn. Its icon says what it is: a pull request, a review, an issue or a discussion.
+- **Next to it**: the title, the repository and number, the status in words ("Re-review · 2 pushes", "Changes requested by @carol", "Approved · Ready to merge"), CI, the latest activity and an unread dot.
+- **Click an item** to open its details: what to do next, buttons for the usual steps, then what happened last, reviewers, checks and branch in full sentences. Click again to close them; double-click opens it in your browser.
+
+The controls:
 
 - **Accounts:** with several accounts, switch between **All** and each account at the top ("Work 3 •": [numbers and dots](#numbers-and-dots)). The choice is remembered.
-- **Filter:** the menu at the top right picks any sidebar row: Needs Me, My Pull Requests, Reviews, Issues, Watching, Closed, Muted & Hidden; each shows its number and dot. A dot beside the menu means another filter has something new. Remembered too.
-- **Repository:** the filter menu's **Repository ▸** (with two or more repositories) shows one repository only; a line above the list names it, with **Show All**. The numbers, dots and the header keep counting every repository. Not remembered after quitting.
-- **Header:** spells out what needs you in the selected account, for example "1 to review · 1 to re-review · 1 changes requested", and how many items have something new ("2 new").
+- **Filters:** above the list, one for each sidebar row (Needs Me, My Pull Requests, Reviews, Issues, Discussions, Watching, Closed, Muted & Hidden), with how many items it holds and a dot when something in it is new. The ones that don't fit are under **More**. The choice is remembered too.
+- **Repository:** **More ▸ Repository** (with two or more repositories) shows one repository only; a line above the list names it, with **Show All**. The numbers, dots and the sentence at the top keep counting every repository. Not remembered after quitting.
 - **Keyboard:** arrow keys move (⇧↑/⇧↓ extend the selection), **↩** opens the selected pull requests in your browser, **⌘↩** opens the one selected in the main window, **Esc** closes the panel. The [single keys](#shortcuts) O, U, M, H and R work here too.
 - **Right-click a row:** Open in Browser, Mark as Read (Mark as Unread once read), Remind Me, Mute, Mute owner/name, Hide, Snooze Notifications and Stop Tracking. With several rows selected (⌘-click, ⇧-click) it acts on all of them.
 - **Activity** at the bottom opens the [Activity](#activity) list.
@@ -45,21 +65,30 @@ Every tracked item lives in one place, decided from GitHub's state:
 | | Team Requests | review requested from a team of yours only |
 | | Reviewed | you reviewed and nothing is asked of you now ("You approved · updated since") |
 | **Issues** | Assigned to Me · Opened by Me · In My Repositories · Mentioned | open issues (with Track Issues on); In My Repositories: issues in repositories you watch |
+| **Discussions** | Started by Me · Taking Part · In Watched Repositories | open discussions (with [Track discussions](#discussions) on) |
 | **Watching** | | open pull requests you commented on or were mentioned or assigned in, without a review role |
 | **Closed** | | merged and closed, kept for a few days |
 | **Muted & Hidden** | Muted · Hidden | shown only when it holds something; muted ones also stay in their own row |
 
-**Needs Me** gathers the items that need you from all of them: everything in Your Turn and Needs Your Review, team requests, unread mentions and assignments, new comments on your pull requests and issues, new issues in your repositories (their own section, **Issues in My Repositories**), and [reminders](#remind-me) that are due. It is the menu-bar number. Needs Me and the "your turn" sections list the oldest waiting first (they are queues); the others list the latest activity first. Only commenting on a pull request that changes later puts it under Reviewed ("You commented · updated since"), not in Needs Me.
+**Needs Me** gathers the items that need you from all of them: everything in Your Turn and Needs Your Review, team requests, unread mentions and assignments, new comments on your pull requests and issues, new issues in your repositories (their own section, **Issues in My Repositories**), issues and discussions [waiting for your reply](#waiting-for-my-reply), and [reminders](#remind-me) that are due. It is the menu-bar number. Needs Me and the "your turn" sections list the oldest waiting first (they are queues); the others list the latest activity first. Only commenting on a pull request that changes later puts it under Reviewed ("You commented · updated since"), not in Needs Me.
+
+### Waiting for My Reply
+
+Since 0.15.0, a section of Needs Me lists the open issues and discussions in repositories you own where someone else wrote last. Reading one doesn't take it off the list. Your reply, closing it, or Mute does. It never notifies.
+
+Bots don't count. Turn on **Settings → Notifications → Count issues opened by bots** to list issues that a bot opened and nobody answered too, such as a bug report an app filed.
+
+These items count in the menu bar as soon as you update, so the number can go up. To leave them out, turn off **Issues and discussions in my repositories waiting for my reply** in **Settings → Menu Bar → Count in the Menu Bar**; they leave Needs Me too.
 
 ### The number on the icon
 
-By default the number is the **Needs Me** list: review and re-review requests, unread assignments and mentions, your own pull requests with changes requested, failed CI, conflicts, new comments, or ready to merge, new issues in your repositories, and new comments on issues you opened, are assigned to or that are in your repositories. **Settings → Menu Bar → Count in the Menu Bar** has a switch per reason (**Assigned to me** among them). In **Settings → Menu Bar → Menu bar count** you can count everything unread instead, or show no number.
+By default the number is the **Needs Me** list: review and re-review requests, unread assignments and mentions, your own pull requests with changes requested, failed CI, conflicts, new comments, or ready to merge, new issues in your repositories, new comments on issues you opened, are assigned to or that are in your repositories, and what is [waiting for your reply](#waiting-for-my-reply). **Settings → Menu Bar → Count in the Menu Bar** has a switch per reason (**Assigned to me** among them); a reason you switch off leaves Needs Me too. In **Settings → Menu Bar → Menu bar count** you can count everything unread instead, or show no number.
 
 ![Settings: Menu Bar, with Show in the Menu Bar, Menu bar count set to Pull requests that need me, the dot for new activity, and a Count in the Menu Bar switch per reason](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-menu-bar.png)
 
 ### Numbers and dots
 
-Everywhere a group of items is named (the icon, account segments, filters, sidebar rows) PullPing shows two things: a **number**, how many items need you, and a **dot**, something there happened that you have not opened yet (a comment, a review, CI, a merge, by someone else). The number stays until the GitHub state changes; the dot goes when you open the item in the browser, select it in the main window (at once by default: **Settings → General → Inbox → Mark as read when selected**, also after 1, 2 or 5 seconds, or Never), or **Mark as Read** it. **Mark as Unread** brings the dot back. Opening the panel or switching filters clears nothing. Muted, hidden and snoozed items light no group dot (a snoozed one lights it again when the snooze ends); their own row keeps its dot. On the menu-bar icon the dot is drawn into the glyph; **Settings → Menu Bar → Show a dot for new activity** turns it off (it is off with the "All unread" count, which already counts unread).
+Everywhere a group of items is named (the icon, account segments, sidebar rows) PullPing shows two things: a **number**, how many items need you (on the panel's filters: how many items they hold), and a **dot**, something there happened that you have not opened yet (a comment, a review, CI, a merge, by someone else). The number stays until the GitHub state changes; the dot goes when you open the item in the browser, select it in the main window (at once by default: **Settings → General → Inbox → Mark as read when selected**, also after 1, 2 or 5 seconds, or Never), or **Mark as Read** it. **Mark as Unread** brings the dot back. Opening the panel or switching filters clears nothing. Muted, hidden and snoozed items light no group dot (a snoozed one lights it again when the snooze ends); their own row keeps its dot. On the menu-bar icon the dot is drawn into the glyph; **Settings → Menu Bar → Show a dot for new activity** turns it off (it is off with the "All unread" count, which already counts unread).
 
 ### Right-click the menu-bar icon (or ⋯ in the panel)
 
@@ -90,7 +119,7 @@ Open it with **⌘1**, **Open Window** in the panel, or by opening PullPing agai
 
 - every event on a tracked pull request or issue, with chips for what PullPing did: **Notified** (a panel showed), **Phone**, and, for an event that needed you but stayed quiet, why (muted, snoozed, paused or notifications off),
 - review reminders,
-- every automation run and Handle with Agent launch (**Ran …** or **Failed: …**, with the error; and what happened to an event for a linked session: sent, read, resumed or waiting, see [Live connection](Agent-Automations#live-connection)).
+- every automation run and Handle with Agent launch (**Ran …** or **Failed: …**, with the error; what happened to an event for a linked session: sent, read, resumed or waiting, see [Live connection](Agent-Automations#live-connection); and, since 0.15.0, why an automatic run waits or did not start).
 
 The filter button in the toolbar (filled while a filter is on) narrows it: **All**, **Needs Me** (events that asked something of you), **My PRs**, **Reviews**, **Runs**. Entries since your last visit are under **New**; leaving Activity (another row, or another window) marks them seen. Right-click a row for **Open in Browser** or **Copy Link**.
 
@@ -151,14 +180,14 @@ For Shortcuts, Raycast or scripts:
 |---|---|
 | Accounts | Add, label, pause (the switch) and remove accounts: [Accounts and tokens](Accounts-and-tokens) |
 | Repositories | Track Issues, Track Issues in My Repositories, Other Repositories and Excluded Repositories ([Issues](#issues)); Muted Repositories, each with Unmute |
-| Notifications | Style per reason (what is asked of you), auto-hide time, sound, review reminders: [Notifications](Notifications) |
+| Notifications | Style per reason (what is asked of you), auto-hide time, sound, Updates, Discussions, Waiting for My Reply (issues opened by bots), review reminders: [Notifications](Notifications) |
 | Pop-ups | A style per case (Island by default, Hairline or Capsule) with Preview, Updates in a group, Restore Defaults: [Notifications](Notifications#pop-up-styles) |
 | Menu Bar | Show in the Menu Bar, the menu-bar count and the reasons it counts, the menu-bar dot for new activity: [Numbers and dots](#numbers-and-dots) |
 | Phone | ntfy server and topic, which events to send: [Notifications](Notifications#phone-notifications-ntfy) |
-| Automations | Copy Setup Prompt, Run Automations, Handle with Agent, Open With, Prompts, rules, repository folders, agent hooks, linked sessions (and their cleanup), recent runs: [Agent automations](Agent-Automations) |
+| Automations | Copy Setup Prompt, Run Automations, Live connection (the Claude Code plugin), Handle with Agent, Open With, Prompts, rules, repository folders, agent hooks, linked sessions (and their cleanup), recent runs: [Agent automations](Agent-Automations) |
 | Shortcuts | Every keyboard shortcut (menu shortcuts and single keys), Single-key shortcuts on or off, Open Keyboard Settings… to change a menu shortcut: [Shortcuts](#shortcuts) |
 | General | Check GitHub every 1 to 15 minutes (3 by default), Open at Login, inbox layout (unified or per account), how long to keep merged and closed pull requests, how long to keep [Activity](#activity), reset ignored pull requests, Guide (PullPing Guide), About (About PullPing, Welcome Guide, Support on Ko-fi) |
 
-Every setting in these tabs (and a few with no switch, like `ignoreBots`) also has a command: `pullping settings list|get|set|reset|path`; accounts, items and repositories have `pullping accounts`, `pullping pr` and `pullping repos` ([The `pullping` command](Agent-Automations#the-pullping-command)). Tokens and sign-in stay here.
+Every setting in these tabs (and a few with no switch, like `ignoreBots`) also has a command: `pullping settings` ([Every setting from the command line](Agent-Automations#every-setting-from-the-command-line)); accounts, items and repositories have `pullping accounts`, `pullping pr` and `pullping repos` ([The `pullping` command](Agent-Automations#the-pullping-command)). Tokens and sign-in stay here.
 
 ![Settings → Repositories: Track Issues, Track Issues in My Repositories, Other Repositories, Excluded Repositories and the Muted Repositories list with Unmute buttons](https://raw.githubusercontent.com/roypadina/PullPing/main/docs/screenshots/settings-repositories.png)

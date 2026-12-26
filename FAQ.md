@@ -12,6 +12,10 @@ Since 0.4.0, open issues you opened, are assigned to, commented on or were menti
 
 PullPing remembers when it started watching each repository (or `owner/*`): when you updated, added the repository, or turned the switch back on. Issues opened before that are listed quietly, marked read; only issues opened after it notify, also one opened while your Mac was off. Issues you open yourself never notify you.
 
+## Does it track GitHub Discussions?
+
+Yes, since 0.15.0, when you turn it on: **Settings → Notifications → Track discussions in watched repositories**. It follows the same repositories as the watched issues. See [Usage](Usage#discussions).
+
 ## Can I watch issues in only some of my repositories?
 
 Yes, two ways, both in **Settings → Repositories**. List the ones to leave out under **Excluded Repositories** (`owner/name`, at most 20). Or turn **Track Issues in My Repositories** off and list the ones you want under **Other Repositories**. Either way, issues you opened, are assigned to or are mentioned in stay tracked. See [Usage](Usage#issues).
@@ -22,7 +26,7 @@ PullPing starts with the 500 newest open issues of the watched repositories and 
 
 ## Does it change anything on GitHub?
 
-Only when you click Post. PullPing reads: it runs read-only queries against the GitHub API. The only writes come from a [background run](Agent-Automations#background-runs-and-drafts)'s draft: you open the draft, edit it, choose Comment, Request changes or Approve, and click Post; PullPing then posts that one review with the account's token. A triage draft on an issue posts one comment the same way (Post Comment). Background runs are off by default, and no setting, rule or command posts on its own. PullPing never merges, closes or pushes anything.
+Only when you click Post. PullPing reads: it runs read-only queries against the GitHub API. The only writes come from a [background run](Agent-Automations#background-runs-and-drafts)'s draft: you open the draft, edit it, choose Comment, Request changes or Approve, and click Post; PullPing then posts that one review with the account's token. A drafted reply on an issue or in a discussion posts one comment the same way (Post Comment). Background runs are off by default, and no setting, rule or command posts on its own. PullPing never merges, closes or pushes anything.
 
 ## Can I use several GitHub accounts?
 
@@ -46,7 +50,11 @@ No. The panels are PullPing's own windows, and macOS offers no API to detect Foc
 
 ## Can it count something other than "needs me"?
 
-Yes: **Settings → Menu Bar → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, re-review (re-requested, or updated after you requested changes), review requested from your team, changes requested, CI failed, conflicts, unread mentions, assigned to you (while the assignment is unread), new issues in your repositories (until read), new comments or reviews on your pull requests and issues, ready to merge. This setting is for the menu-bar icon only: the numbers in the panel and the main window always count what needs you, and a dot marks new activity ([Numbers and dots](Usage#numbers-and-dots)).
+Yes: **Settings → Menu Bar → Menu bar count**: pull requests that need you (default), all unread, or no number. With "need me", **Count in the Menu Bar** has a switch per reason: review requested from you, re-review (re-requested, or updated after you requested changes), review requested from your team, changes requested, CI failed, conflicts, unread mentions, assigned to you (while the assignment is unread), new issues in your repositories (until read), new comments or reviews on your pull requests and issues, ready to merge, issues and discussions in your repositories waiting for your reply. A reason you switch off leaves the Needs Me list too. The all unread and no number choices are for the menu-bar icon only: the window always counts what needs you, and a dot marks new activity ([Numbers and dots](Usage#numbers-and-dots)).
+
+## Why did the number in the menu bar go up after an update?
+
+Version 0.15.0 added **Waiting for My Reply**: open issues and discussions in repositories you own where someone else wrote last. They count until you reply. To leave them out, turn off **Issues and discussions in my repositories waiting for my reply** in **Settings → Menu Bar**. See [Usage](Usage#waiting-for-my-reply).
 
 ## What does Hide do, compared with Mute?
 
@@ -54,7 +62,7 @@ Mute keeps the pull request listed but silences its panels and reminders and lea
 
 ## Can I silence one repository?
 
-Yes: right-click any of its pull requests or issues and choose **Mute owner/name** (also in the **Pull Request** menu). Everything in it, new pull requests and issues too, stays listed but never notifies, never counts and never starts an automation on its own. You can still unmute one item of it. Unmute the repository the same way or in **Settings → Repositories**; **Edit → Undo** reverses it. To stop seeing its issues at all, use Excluded Repositories (above). To see only one repository for a moment, use the **Repository** filter in the window's toolbar or the panel's filter menu.
+Yes: right-click any of its pull requests or issues and choose **Mute owner/name** (also in the **Pull Request** menu). Everything in it, new pull requests and issues too, stays listed but never notifies, never counts and never starts an automation on its own. You can still unmute one item of it. Unmute the repository the same way or in **Settings → Repositories**; **Edit → Undo** reverses it. To stop seeing its issues at all, use Excluded Repositories (above). To see only one repository for a moment, use the **Repository** filter in the window's toolbar or **More ▸ Repository** in the panel.
 
 ## Does it work with GitHub Enterprise Server?
 
@@ -70,23 +78,28 @@ Only `api.github.com` (plus `github.com` for Sign in with GitHub and the daily u
 
 ## Can I go back to an older version?
 
-Not from 0.4.0 to 0.3.0. Version 0.3.0 cannot read the state and settings 0.4.0 writes: it moves the state aside to `state.broken.json` in `~/Library/Application Support/PullPing` and starts over with a silent first sync, and your settings go back to the defaults. Accounts and tokens are kept. Upgrades are fine.
+Upgrades are fine; going back costs you settings. Accounts and tokens are always kept.
+
+**From 0.15.0 to 0.14.x:** version 0.14.x cannot read the settings 0.15.0 saves, so the app's settings (notifications, repositories, menu bar, phone) go back to the defaults. Your rules stay, but they lose what 0.14.x doesn't know: a rule no longer waits before starting, and **Applies to** is ignored, so check your automatic rules first. If you tracked discussions, PullPing also starts over with a silent first sync. `pullping settings export <file>` before you go back keeps a copy that 0.15.0 can import later (without the ntfy topic).
+
+**From 0.4.0 to 0.3.0:** version 0.3.0 cannot read the state and settings 0.4.0 writes: it moves the state aside to `state.broken.json` in `~/Library/Application Support/PullPing` and starts over with a silent first sync, and your settings go back to the defaults.
 
 ## Where can I see past notifications?
 
-In the main window's sidebar, under **Activity** (or **Activity** in the menu-bar icon's menu). It lists every event PullPing saw in the last 30 days, also the ones that showed no panel (most of them: only what needs you notifies), whether it notified you or went to your phone, why one that needed you stayed quiet (muted, snoozed, paused, notifications off), and every automation run. **Needs Me** above the list shows only the events that asked something of you. `pullping activity` prints the same from the command line. See [Usage](Usage#activity).
+In the main window's sidebar, under **Activity** (or **Activity** in the menu-bar icon's menu). It lists every event PullPing saw in the last 30 days, also the ones that showed no panel (most of them: only what needs you and the updates you picked notify), whether it notified you or went to your phone, why one that needed you stayed quiet (muted, snoozed, paused, notifications off), and every automation run. **Needs Me** above the list shows only the events that asked something of you. `pullping activity` prints the same from the command line. See [Usage](Usage#activity).
 
 
-## Why did I stop getting notifications for merges (or CI passing)?
+## Why no notification when CI passes, or for a push?
 
-Since 0.7.0 a notification means something needs you: a review, a fix on your pull request, a merge you can do, a mention or an assignment. A merge, a close, CI passing on its own, new commits and label changes ask nothing of you, so they are listed in **Activity** without a panel. CI passing that makes your pull request ready to merge still notifies ("Ready to merge"). Want a merge on your phone anyway? Tick **Merged** in **Settings → Phone**: phone pushes are still chosen per kind of event.
+A notification means something needs you: a review, a fix on your pull request, a merge you can do, a mention or an assignment. Since 0.15.0 a banner also tells you when someone else merges, closes or reopens your pull request or issue. CI passing on its own, new commits, labels, titles and draft changes are listed in **Activity** without a panel until you tick them in **Settings → Notifications → Updates**. CI passing that makes your pull request ready to merge always notifies ("Ready to merge"). Phone pushes are chosen per kind of event in **Settings → Phone**. See [Updates](Notifications#updates).
+
 ## How do I change a shortcut?
 
 Menu shortcuts: open **Settings → Shortcuts → Open Keyboard Settings…**, then under **Keyboard Shortcuts → App Shortcuts** add PullPing and type the menu title exactly, for example `Mark as Read` (a toggling item has two titles: add `Mark as Unread` too). ⌃⌘R belongs to **Custom…** inside the **Remind Me** submenu, so type `Custom…` (with the ellipsis character) to change it. The single keys (O, U, M, H, R) cannot be changed; **Settings → Shortcuts → Single-key shortcuts** turns them off.
 
 ## Can I automate it?
 
-There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pullping://open?pr=<id>`, `pullping://refresh` and `pullping://settings`. See [Usage](Usage#pullping-links). Since 0.5.0 there is also the `pullping` command for automations (below).
+There are `pullping://` links for Shortcuts and Raycast: `pullping://open`, `pullping://open?pr=<id>`, `pullping://refresh` and `pullping://settings`. See [Usage](Usage#pullping-links). There is also the `pullping` command, for automations (below) and, since 0.15.0, for every setting: [Every setting from the command line](Agent-Automations#every-setting-from-the-command-line).
 
 ## Can PullPing start Claude Code or Codex?
 

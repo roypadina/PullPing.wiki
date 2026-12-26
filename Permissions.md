@@ -16,11 +16,11 @@ Because the panels are not system notifications, they do not appear in System Se
 ## What PullPing stores
 
 - **Tokens:** your login keychain, one item per account (`com.padina.pullping.token.<id>`). The optional ntfy access token and fallback topic URL are there too (`com.padina.pullping.ntfy-token`, `com.padina.pullping.ntfy-fallback`).
-- **Your data:** `~/Library/Application Support/PullPing` (pull request and issue titles, activity, your mute and snooze choices) and the app's preferences (`com.padina.pullping`). It stays on your Mac.
+- **Your data:** `~/Library/Application Support/PullPing` (pull request, issue and discussion titles, activity, your mute and snooze choices, and the [live connection](Agent-Automations#live-connection)'s session names, folders and waiting events) and the app's preferences (`com.padina.pullping`). It stays on your Mac.
 
 ## What PullPing writes on GitHub
 
-Nothing, unless you turn on background runs and click **Post** in a draft window: then one review, as the account that tracks the pull request, or one comment on an issue (a triage reply). That needs Pull requests: Read and write (Issues: Read and write for the comment) on a fine-grained token; a classic token with `repo` already covers it. See [Background runs and drafts](Agent-Automations#background-runs-and-drafts).
+Nothing, unless you turn on background runs and click **Post** in a draft window: then one review, as the account that tracks the pull request, or one comment on an issue or in a discussion (a drafted reply). That needs Pull requests: Read and write (Issues or Discussions: Read and write for the comment) on a fine-grained token; a classic token with `repo` already covers it. See [Background runs and drafts](Agent-Automations#background-runs-and-drafts).
 
 ## What PullPing contacts
 
